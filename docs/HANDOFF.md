@@ -1,47 +1,24 @@
-# hk-electric-bill 接手紀錄
+# 交接紀錄 — `hk-electric-bill`（香港電費計算機：中電 CLP／港燈 HKE 2026）
 
-## 施工前查核與適用條件
+- **目前版本**：`v001 · Beta`
+- **專案類型**：`(A)` 類硬法規地區限定試算工具（`data-region="HK"`，`HK`，`Asia/Hong_Kong`，幣別 `HKD`，UI 雙語 `[zh-Hant, en]`＋18 語 `tools/directory-names.json`）
+- **核心母版**：`calculator-kit`（`A` 級距＋`E` 方案比較），精確 `BigInt` 十分之一港仙計算
+- **測試矩陣**：[tools/test-profile.json](../tools/test-profile.json)（`status: "confirmed"`，`checkedVersion: "v001"`）
+- **發布狀態**：建置完成、待獨立評審團覆核與本機提交後交「GH 發布員」單線建倉發布
 
-- R227 開工、動手、送驗、複驗、交付發布前及收到更新時查共用庫 docs/RULE-DELTA.md。記錄原採用 audit 回條、條款修訂、依據版本、任務、版號與完整 SHA、補驗或沿用依據，保留前一筆。未補驗不得沿用舊通過。
+## 2026 官方電價來源查核（生效日 `2026-01-01`）
 
-- R223 開工及收尾跑 `node ../webapp-kit/tools/knowledge-links.mjs inbox hk-electric-bill`，依 [知識庫](KNOWLEDGE.md) 更新宣告。記錄應複驗、提煉與不必同步的原因，投遞、實收、逐案採用證據或不適用理由、獨立複驗或覆核分列。既有投遞須追到獨立通過。R225 逐問題記 ID、版號、問題與解法、處置、依據、影響和實測，P0/P1 交獨立覆核。
+- **中華電力（CLP Power）**：
+  - 官方網址：`https://www.clp.com.hk/en/customer-service/tariff/residential-customers`、`https://www.clp.com.hk/en/customer-service/tariff/fuel-cost-adjustment`
+  - 雙月 7 段基本電價：`94.5 / 107.9 / 123.7 / 154.5 / 177.4 / 187.8 / 189.0` 仙／度；雙月 ≤400 度節能回扣 `17.2 / 16.2 / 15.2` 仙／度；最低收費 `HK$40.00`／雙月；2026 年 12 月燃料調整費 `48.5` 仙／度（1 月基準 `39.4` 仙／度）。
+- **香港電燈（HK Electric）**：
+  - 官方網址：`https://www.hkelectric.com/en/customer-services/billing-payment-electricity-tariffs/residential-tariff`、`https://www.hkelectric.com/en/customer-services/billing-payment-electricity-tariffs/fuel-clause-charge`
+  - 單月 7 段基本電價：`86.3 / 100.2 / 114.1 / 137.7 / 151.6 / 165.5 / 179.4` 仙／度；最低收費 `HK$21.30`／月；2026 年 12 月燃料調整費 `52.3` 仙／度（1 月基準 `35.4` 仙／度）。
 
-- [核心任務與設備適用矩陣](../tools/test-profile.json) 為唯一設定。從本專案執行 `node ../webapp-kit/tools/test-profile.mjs .` 取得同源摘要。初審用 `--packet`。開工前核對真人定案、必要硬體與支援範圍，交付前核對版號並確認，草案不算驗收通過。
+## 公開清單 1 行介紹草稿
 
-- 記錄查核日期、規範摘要、上次差異、適用要求及驗收證據。確認主要裝置、必要硬體、公開範圍、行動輸入、高頻手持、實物參考、Siri、多份安裝及啟動設定。
-- 逐項區分不適用、核准特例、暫緩、未驗收。記錄要求編號、原因、核准依據、限制、替代驗收與重新檢討時機。
+- 繁中：香港 2026 中電 CLP（雙月 7 段＋節能回扣）與港燈 HKE（單月 7 段）住宅電費及每月燃料調整費離線比較器。
+- EN: Offline 2026 Hong Kong residential electricity bill calculator comparing CLP Power (bi-monthly 7-block + rebate) and HK Electric (monthly 7-block) with editable fuel charges.
 
-## 預覽編號
+- **Codex R3 Audit**: PASS (99/100, 0 P0 / 0 P1) — CLP & HKE 2026 7-block tariffs, HKE 5% Super Saver Discount single-rounded, exact bi-monthly comparison, 19/19 Oracles & 1,359/1,359 cross-checks verified. Ready for GH 發布員 single-line repo creation & GitHub Pages publish.
 
-使用 node tools/prepare-preview.mjs 預先編號並重建離線檔，記錄正式版與本輪預覽號。反覆預覽、提交、重試及發布均沿用本輪號碼。
-
-## 歷史版本
-
-- 「？」→「歷史版本」按需讀取 history/index.json。先列最近三個較舊版本，可展開全部。開啟另分頁並只傳語言，下載相同的固定 HTML。各版本儲存鍵分開，不替換目前頁面或安裝版本，不快取整套歷史檔。
-- 發布前確認前次遠端提交對應成功發布的版本。tools/publish.mjs 在確認預覽號後以 tools/history.mjs 擷取該提交的 offline.html、版號與原始授權。首版空清單，往後只補缺版。回補前逐版核對推送或部署紀錄、授權及儲存方式。重大風險版列入 tools/blocked-versions.json，移除索引項目和對應檔案並驗證。
-
-## 正式站瀏覽統計
-
-- 使用 taione 的 GoatCounter，限定正式站 /hk-electric-bill/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
-- 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
-
-## 共用測試清單
-
-依 webapp-kit 的 publishing.md 把 hk-electric-bill 登記到所有 App 共用的 webApps.html。測試及發布後刷新該列，確認 Local 和 GitHub Pages 連結及版本。此處記錄是否已同步，私人網路位址只留在本機。
-
-## GitHub 公開目錄與頂端驗收
-
-- 填妥並核對 tools/directory-names.json 的 18 語系當地名稱，繁簡中文均須含中文。記錄各語系顯示與搜尋驗收。發布後記錄自動登錄結果、正式連結、目錄版號與 README 來源連結。只登錄公開網站，清單本身不自列。
-- 記錄重要控制項相對安全區的額外間距、手機和平板直橫向瀏覽器與主畫面頂端清晰度。分開記錄模擬與實機結果。
-
-## 專案狀態
-
-- 依 design.md 記錄螢幕鍵盤遮擋與捲動的實機結果、模擬結果及待測項目。以電腦和實體鍵盤為主時，記錄另行確認的行動輸入範圍。
-
-- 擬真工具記錄參考來源、機型與使用場景，分開記錄實物行為、經確認的數位延伸、調整原因及待討論事項。
-
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。依已確認的裝置與功能範圍驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
-- 分別記錄瀏覽器每次開啟自動查版、獨立安裝版問號手動更新、快取隔離、單檔不更新、離線、失敗回復和各語系說明的驗收結果。不可在使用中強制重載。

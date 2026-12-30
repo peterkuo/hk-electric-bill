@@ -1,7 +1,7 @@
 {
-  "name": "hk-electric-bill",
-  "short_name": "hk-electric-bill",
-  "lang": "en",
+  "name": "香港電費計算機（中電 CLP／港燈 HKE 2026）",
+  "short_name": "HK Electric Bill",
+  "lang": "zh-Hant",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant" data-region="HK">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="hk-electric-bill — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="香港 2026 中華電力（CLP 雙月 7 段累進＋節能回扣）與香港電燈（HKE 單月 7 段累進）住宅電費及每月燃料調整費離線精算比較器。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="hk-electric-bill">
-  <meta property="og:description" content="hk-electric-bill — a simple offline counter for phones, tablets and desktops.">
-  <title>hk-electric-bill</title>
+  <meta property="og:title" content="香港電費計算機（中電 CLP／港燈 HKE）— 2026 住宅累進電價">
+  <meta property="og:description" content="100% 離線精算香港 2026 中電 CLP（雙月 7 段＋節能回扣）與港燈 HKE（單月 7 段）住宅基本電價、燃料調整費、最低收費與每度均價比較。">
+  <title>香港電費計算機（中電 CLP／港燈 HKE）— 2026 住宅累進電價</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -24,59 +27,263 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
-    <header>
-      <strong dir="ltr">hk-electric-bill</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+  <main data-region="HK">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          <strong id="appTitle" data-text="appTitle">香港電費計算機（中電 CLP／港燈 HKE）</strong>
+          <span class="region-pill" data-text="regionBadge">HK · 2026 電價</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn lang-btn" data-text="langSwitchLabel" aria-label="Switch interface language to English">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="復原上一步" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="重做下一步" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="說明與設定" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">香港兩電 2026 年度電價檢視期已屆，請於 clp.com.hk 及 hkelectric.com 核對最新基本電價與每月燃料調整費。</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">已儲存的設定格式無法讀取，已安全回復預設值。</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">重設已存資料</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">發生未預期錯誤，請重設欄位或重新整理頁面。</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">重設</button>
+    </div>
+
+    <div class="workbench-grid">
+      <div class="results-col">
+        <section class="card hero-card" aria-live="polite">
+          <div class="hero-head">
+            <span class="label" data-text="heroLabel">同等用電量：中電 CLP vs 港燈 HKE 住宅電費比較</span>
+            <span id="statusPill" class="status-pill" data-status="hke">港燈較平</span>
+          </div>
+
+          <div class="hero-metric">
+            <output id="heroVerdictOut" class="num">港燈 HKE 較平 HK$0.75／月</output>
+            <span id="heroSubCompareOut" class="sub-metric num">中電 HK$520.60（均價 148.7 仙／度）vs 港燈 HK$519.85（均價 148.5 仙／度）</span>
+          </div>
+
+          <div class="compare-bars" aria-hidden="true">
+            <div id="barsHeadingOut" class="bars-title">每月等值電費比較（港元，含基本電價、回扣及燃料費）</div>
+            <div id="barRowClp" class="bar-row">
+              <span class="bar-label" data-text="barClpLabel">中電 CLP（九龍/新界）</span>
+              <div class="bar-track"><span id="barClpFill" class="bar-fill bar-clp" style="width:100%"></span></div>
+              <strong id="barClpVal" class="bar-val num" dir="ltr">HK$520.60</strong>
+            </div>
+            <div id="barRowHke" class="bar-row is-winner-hke">
+              <span class="bar-label" data-text="barHkeLabel">港燈 HKE（港島/南丫）</span>
+              <div class="bar-track"><span id="barHkeFill" class="bar-fill bar-hke" style="width:99.9%"></span></div>
+              <strong id="barHkeVal" class="bar-val num" dir="ltr">HK$519.85</strong>
+            </div>
+          </div>
+
+          <div class="hero-foot-grid">
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiClpBreakLabel">中電 CLP 雙月帳單拆解</span>
+              <strong id="clpBreakOut" class="num" dir="ltr">HK$1,041.20</strong>
+              <small id="clpBreakSub" class="cell-sub num">基本 HK$701.70 · 燃料 HK$339.50</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiHkeBreakLabel">港燈 HKE 單月帳單拆解</span>
+              <strong id="hkeBreakOut" class="num" dir="ltr">HK$519.85</strong>
+              <small id="hkeBreakSub" class="cell-sub num">基本 HK$336.80 · 燃料 HK$183.05</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiAvgRateLabel">實付每度平均電價</span>
+              <strong id="avgRateOut" class="num">中電 148.7 仙 · 港燈 148.5 仙</strong>
+              <small id="avgRateSub" class="cell-sub num">邊際基本電價：中電 107.9 仙 · 港燈 114.1 仙</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiCycleLabel">帳單口徑與年度差額</span>
+              <strong id="annualGapOut" class="num">港燈年省 HK$9.00</strong>
+              <small id="annualGapSub" class="cell-sub num">中電按 700 度／雙月累進 · 港燈按 350 度／月累進</small>
+            </div>
+          </div>
+
+          <p id="insightBanner" class="insight-banner"></p>
+        </section>
+
+        <section class="card actions-card">
+          <p class="statutory-bar" data-text="formulaRuleBar">BigInt 精確十分之一港仙 · 2026-01-01 兩電 7 段累進基本電價＋自訂每月燃料調整費</p>
+          <div class="trace-meta">
+            <span data-text="traceLabel">適用電價表：</span>
+            <code id="traceRuleVal" dir="ltr">hk-elec-2026-01-01 · 2026-12-30</code>
+          </div>
+
+          <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-text="shareIncludeScenarioLabel">分享時一併附上我的用電度數與 # 連結</span>
+          </button>
+
+          <div class="action-row">
+            <button id="shareBtn" type="button" class="btn-primary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+              <span data-text="shareResultBtn">分享</span>
+            </button>
+            <button id="copySummary" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-text="copySummary">複製</span>
+            </button>
+            <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+            <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">列印</button>
+            <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">重設</button>
+          </div>
+
+          <div id="copyFallbackBox" class="copy-fallback" hidden>
+            <div class="copy-fallback-head">
+              <label for="copyFallbackArea" data-text="copyManualHint">請選取並複製電費比較結果：</label>
+              <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">關閉</button>
+            </div>
+            <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+          </div>
+
+          <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+        </section>
+      </div>
+
+      <div class="controls-col">
+        <section class="card controls-card">
+          <div class="field preset-field">
+            <span class="label" data-text="presetLabel">香港常見住宅用電情境（一鍵帶入）</span>
+            <div class="preset-grid" role="group">
+              <button id="presetStudioBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetStudio">單人套房（150度）</button>
+              <button id="presetFamilyBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetFamily">一般家庭（350度）</button>
+              <button id="presetSummerBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetSummer">夏日冷氣（700度）</button>
+              <button id="presetHighBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetHigh">高用量戶（1,200度）</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="billingViewLabel">比較顯示口徑（中電雙月抄表 vs 港燈單月抄表）</span>
+            <div class="view-grid" role="group">
+              <button type="button" class="seg-btn" data-billing-view="monthly" aria-pressed="true" data-text="viewMonthlyBtn">按月比較（1 個月等值）</button>
+              <button type="button" class="seg-btn" data-billing-view="bimonthly" aria-pressed="false" data-text="viewBiMonthlyBtn">按雙月比較（2 個月帳單）</button>
+            </div>
+          </div>
+
+          <div class="usage-box">
+            <div class="field">
+              <label for="monthlyKwhInput" class="label" data-text="monthlyKwhLabel">每月用電量（度 / kWh）</label>
+              <div class="stepper ck-ltr-field" dir="ltr">
+                <button id="monthlyKwhDown" type="button" aria-label="-50 kWh">−50</button>
+                <input size="1" id="monthlyKwhInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="10000" value="350" dir="ltr">
+                <button id="monthlyKwhUp" type="button" aria-label="+50 kWh">+50</button>
+              </div>
+              <div class="chip-row" role="group" aria-label="快捷每月用電度數">
+                <button type="button" class="chip-btn num" data-quick-kwh="150" aria-pressed="false">150</button>
+                <button type="button" class="chip-btn num" data-quick-kwh="275" aria-pressed="false">275</button>
+                <button type="button" class="chip-btn num" data-quick-kwh="350" aria-pressed="true">350</button>
+                <button type="button" class="chip-btn num" data-quick-kwh="700" aria-pressed="false">700</button>
+                <button type="button" class="chip-btn num" data-quick-kwh="1200" aria-pressed="false">1,200</button>
+              </div>
+              <small id="cycleHintOut" class="field-hint">中電按雙月 700 度累進後折半；港燈按單月 350 度直接計費</small>
+            </div>
+
+            <div class="num-grid">
+              <div class="field">
+                <label for="clpFuelInput" class="label" data-text="clpFuelLabel">中電燃料調整費（仙／度）</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="clpFuelDown" type="button" aria-label="-1.0 cents/kWh">−1.0</button>
+                  <input size="1" id="clpFuelInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.0" data-max="200.0" value="48.5" dir="ltr">
+                  <button id="clpFuelUp" type="button" aria-label="+1.0 cents/kWh">+1.0</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="hkeFuelInput" class="label" data-text="hkeFuelLabel">港燈燃料調整費（仙／度）</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="hkeFuelDown" type="button" aria-label="-1.0 cents/kWh">−1.0</button>
+                  <input size="1" id="hkeFuelInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.0" data-max="200.0" value="52.3" dir="ltr">
+                  <button id="hkeFuelUp" type="button" aria-label="+1.0 cents/kWh">+1.0</button>
+                </div>
+              </div>
+            </div>
+            <small class="field-hint" data-text="fuelHint">預設為 2026 年 12 月最新官方燃料費（中電 48.5 仙、港燈 52.3 仙；2026 年 1 月基準為 39.4／35.4 仙），可隨時自訂 0.0–200.0 仙／度。</small>
+          </div>
+        </section>
+      </div>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" aria-label="Close">×</button>
+      <h2 id="guide" data-text="help">說明與設定</h2>
+      <button id="close" aria-label="關閉">×</button>
     </form>
+
     <div class="lang-row">
-      <label for="language" data-text="language">Language</label>
-      <select id="language" aria-label="Language"></select>
+      <label for="language" data-text="language">語言</label>
+      <select id="language" aria-label="語言"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">分享本工具連結</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">2026 香港中電（CLP）與港燈（HKE）住宅電價表（2026-01-01 生效）</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">計費週期差異與排除項目</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">免責聲明與本機私隱</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <button id="update" type="button" data-text="checkUpdate" hidden>檢查並安裝更新</button>
     <p data-text="browserUpdates"></p>
     <span id="updateStatus" role="status"></span>
     <a id="offline" href="./offline.html" download="hk-electric-bill.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+      <span data-text="download">下載離線 HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
     </a>
     <p data-text="downloadHelp"></p>
     <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <summary data-text="pastTitle">版本紀錄</summary>
+      <div class="current-version"><span data-text="pastCurrent">目前版本</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
       <p data-text="pastHint"></p>
       <p id="versionNotice" role="status" hidden></p>
       <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>顯示全部版本</button>
     </details>
     <h3>iPhone / iPad</h3>
     <p data-text="installApple"></p>
     <h3>Android</h3>
     <p data-text="installAndroid"></p>
     <!-- /web:install -->
+
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=hk-electric-bill&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">更多 TaiOne 工具 ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=hk-electric-bill&amp;lang=zh-Hant" target="_blank" rel="noopener noreferrer" data-text="feedback">回報問題／建議／許願</a>
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">復原</button>
+  </div>
 </body>
 </html>

@@ -1,0 +1,68 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "HK-ELEC-AMOUNT-001: Exact tenth-cent fuel rate parser (0.0..200.0 cents/kWh) accepting 1-decimal dot notation and rejecting commas, 2-decimal sub-tenths, and negatives",
+      "regional": true
+    },
+    "monthlyKwhField": {
+      "kind": "field",
+      "basis": "HK-ELEC-FIELD-KWH-001: monthlyKwh accepts 0..10000 and retracts clpMonthlyEqCents on empty, negative, fractional, or >10000",
+      "regional": true
+    },
+    "clpFuelField": {
+      "kind": "field",
+      "basis": "HK-ELEC-FIELD-CLPFUEL-001: clpFuelTenths accepts 0.0..200.0 cents/kWh and retracts clpBiMonthlyCents on empty, negative, 2-decimal, or >200.0",
+      "regional": true
+    },
+    "hkeFuelField": {
+      "kind": "field",
+      "basis": "HK-ELEC-FIELD-HKEFUEL-001: hkeFuelTenths accepts 0.0..200.0 cents/kWh and retracts hkeMonthlyCents on empty, negative, 2-decimal, or >200.0",
+      "regional": true
+    },
+    "hkeSuperSaver100Cliff": {
+      "kind": "boundary",
+      "basis": "HK-ELEC-BOUNDARY-SUPERSAVER-100: Crossing HK Electric 100 kWh 5% Super Saver Discount threshold (99 -> 100 -> 101 kWh/mo)",
+      "regional": true
+    },
+    "clpRebate400Cliff": {
+      "kind": "boundary",
+      "basis": "HK-ELEC-BOUNDARY-400: Crossing CLP 400 kWh bi-monthly Energy Saving Rebate cliff (199 -> 200 -> 201 kWh/mo)",
+      "regional": true
+    },
+    "hkeBlock1Boundary150": {
+      "kind": "boundary",
+      "basis": "HK-ELEC-BOUNDARY-150: Crossing HKE 150 kWh monthly Block 1 -> Block 2 boundary (149 -> 150 -> 151 kWh/mo)",
+      "regional": true
+    },
+    "clpMinCharge40": {
+      "kind": "boundary",
+      "basis": "HK-ELEC-BOUNDARY-CLPMIN: CLP HK$40.00 bi-monthly minimum charge threshold transition (15 -> 16 kWh/mo)",
+      "regional": true
+    },
+    "hkeMinCharge2130": {
+      "kind": "boundary",
+      "basis": "HK-ELEC-BOUNDARY-HKEMIN: HKE HK$21.30 monthly minimum charge threshold transition with 5% Super Saver Discount (16 -> 17 kWh/mo)",
+      "regional": true
+    }
+  }
+}

@@ -1,45 +1,22 @@
-# hk-electric-bill
+# 香港電費計算機（中電 CLP／港燈 HKE 2026）
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+100% 離線精算香港 **2026 年**兩大電力公司——**中華電力（CLP Power）**與**香港電燈（HK Electric）**住宅 7 段累進基本電價、中電節能回扣、法定最低收費及可自訂每月燃料調整費（Fuel Cost Adjustment / Fuel Clause Charge），支援按月與雙月同等口徑比較。
 
-## Page views
+## 核心功能與 2026 官方電價依據（2026-01-01 生效）
 
-On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/hk-electric-bill/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+- **中華電力（CLP Power — 九龍、新界及大嶼山，雙月 2 個月抄表）**：
+  - 7 段累進基本電價：`0–400` 度 `94.5¢`、`401–1,000` 度 `107.9¢`、`1,001–1,800` 度 `123.7¢`、`1,801–2,600` 度 `154.5¢`、`2,601–3,400` 度 `177.4¢`、`3,401–4,200` 度 `187.8¢`、`>4,200` 度 `189.0¢/kWh`。
+  - 節能回扣（雙月總用電 ≤400 度）：`1–200` 度 `17.2¢`、`201–300` 度 `16.2¢`、`301–400` 度 `15.2¢/kWh`（按總用電量計算）。
+  - 最低收費：`HK$40.00`／每張雙月帳單。
+  - 燃料調整費：預設 2026 年 12 月官方數字 `48.5¢/kWh`（2026 年 1 月基準 `39.4¢/kWh`），支援 `0.0–200.0¢/kWh` 自訂。
+- **香港電燈（HK Electric — 香港島及南丫島，單月 1 個月抄表）**：
+  - 7 段累進基本電價：`0–150` 度 `86.3¢`、`151–300` 度 `100.2¢`、`301–500` 度 `114.1¢`、`501–700` 度 `137.7¢`、`701–1,000` 度 `151.6¢`、`1,001–1,500` 度 `165.5¢`、`>1,500` 度 `179.4¢/kWh`。
+  - 最惜節能優惠（Super Saver Discount）：單月用電 `≤ 100` 度享電費總額（基本電價＋燃料費）**95 折（減 5%）**，仍受最低收費限制。
+  - 最低收費：`HK$21.30`／每張單月帳單。
+  - 燃料調整費：預設 2026 年 12 月官方數字 `52.3¢/kWh`（2026 年 1 月基準 `35.4¢/kWh`），支援 `0.0–200.0¢/kWh` 自訂。
+- **計算假設、精確整數運算與隱私保護**：假設中電為標準 60 日雙月抄表週期（超出 55–65 日時級距與回扣按日數比例調整）及期內燃料調整費維持單一費率；全流程採 `BigInt` 十分之一港仙計算，並以精確雙月總額判定平貴與年差額（杜絕月費折半四捨五入造成的假平手）；預設拒絕將個人用電量寫入分享連結（Default-Deny Share）；支援雙語切換（繁體中文／English）、在地化 UTF-8 BOM CSV 匯出、A4 乾淨列印與獨立離線單檔 HTML。
 
-## Updates and offline use
+## 授權與免責
 
-Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. If you have work in progress, reopen the app after finishing. Both modes can use their last complete copy offline. Clearing site data can remove cached versions.
-
-To keep a version, download its offline HTML before updating. The saved file stays on that version even when connected to the internet. Keep the old file and download a new copy after updating the website.
-
-With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open the saved file in a browser with JavaScript enabled. Download it again for updates.
-
-For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
-
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally.
-
-## Version history
-
-Open Help (?) and expand **Version history** while online. The three most recent older releases appear first. Choose **Open** to try a fixed version in a separate tab or **Download** to keep its standalone HTML. Each release has separate preferences. Your current tab and installed version stay in place.
-
-On an authorized release, `node tools/publish.mjs` archives the previous published build and keeps the preview number. Verify the previous deployment first. To backfill a reviewed release, run `node tools/history.mjs <full-commit-id>` with its confirmed Git ID on the history of `origin/main`. Check the resulting `history/index.json`, matching HTML, license and isolated storage. Exclude unsafe versions in `tools/blocked-versions.json` and remove their files and index entries.
-
-## Development
-
-Use Node.js 22.15+ or 24+ and Git. Run from the project root.
-
-```sh
-node tools/prepare-preview.mjs
-node --test tools/verify.mjs
-node tools/preview.mjs
-```
-
-Check that origin/main reflects the last push. The first preview uses v001. Changes after a release use its next number. Starting the preview server also prepares the version and offline build. Repeat the preparation command after edits to regenerate the download without advancing the number. An unchanged published checkout keeps its original version.
-
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Fill all 18 localized display names in `tools/directory-names.json` before publishing. Both Chinese entries need Chinese text. The initial test skips an entirely blank map. The publisher always checks the names before archiving or pushing and verifies the preview number against the remote. The publisher uses the sibling webapp-kit and webApps checkouts and authenticated GitHub CLI to verify the public deployment and update the shared directory. Retry the same command after fixing a failed sync. Check the live UI separately.
-
-## Author and license
-
-I write under the pen name TaiOne, which sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
-
-[MIT License](LICENSE) · [Handoff](docs/HANDOFF.md)
+- 依 [MIT License](./LICENSE) 釋出，由 TaiOne 製作。
+- 僅供本機參考試算，非中華電力或香港電燈官方報價；實際帳單請以 `clp.com.hk` 與 `hkelectric.com` 最新公告為準。

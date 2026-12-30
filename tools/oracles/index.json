@@ -1,0 +1,1148 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "hk-electric-bill",
+  "cases": [
+    {
+      "id": "HK-ELEC-01-DEFAULT-FAMILY-350-MONTHLY",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "CLP-2026-Residential-Tariff",
+        "HKE-2026-Residential-Tariff"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "350",
+        "clpFuelTenths": "48.5",
+        "hkeFuelTenths": "52.3"
+      },
+      "expected": {
+        "biMonthlyKwh": "700",
+        "clpBiMonthlyBasicCents": "70170",
+        "clpBiMonthlyRebateCents": "0",
+        "clpBiMonthlyFuelCents": "33950",
+        "clpBiMonthlyCents": "104120",
+        "clpMonthlyEqCents": "52060",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "0",
+        "clpAvgRateTenths": "1487",
+        "clpMarginalBasicTenths": "1079",
+        "hkeMonthlyBasicCents": "33680",
+        "hkeMonthlyFuelCents": "18305",
+        "hkeMonthlyDiscountCents": "0",
+        "hkeSuperSaverApplied": "0",
+        "hkeMonthlyCents": "51985",
+        "hkeBiMonthlyEqCents": "103970",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "1485",
+        "hkeMarginalBasicTenths": "1141",
+        "clpDisplayCents": "52060",
+        "hkeDisplayCents": "51985",
+        "biMonthlyDiffHkeMinusClpCents": "-150",
+        "annualDiffCents": "900",
+        "diffHkeMinusClpCents": "-75",
+        "absDiffCents": "75",
+        "cheaperCode": "-1"
+      },
+      "derivation": [
+        "CLP (700 kWh / 2 mo): Basic HK$701.70 + Fuel HK$339.50 = HK$1,041.20 / 2 mo -> HK$520.60 / mo",
+        "HKE (350 kWh / 1 mo): Basic HK$336.80 + Fuel HK$183.05 = HK$519.85 / mo (HK$1,039.70 / 2 mo)",
+        "Exact bi-monthly diff = -150 cents (HKE cheaper by HK$9.00/yr, cheaperCode = -1)"
+      ]
+    },
+    {
+      "id": "HK-ELEC-02-STUDIO-150-CLP-REBATE-162",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "CLP-2026-Energy-Saving-Rebate-201-300",
+        "HKE-2026-Block1-150"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "150",
+        "clpFuelTenths": "48.5",
+        "hkeFuelTenths": "52.3"
+      },
+      "expected": {
+        "biMonthlyKwh": "300",
+        "clpBiMonthlyBasicCents": "28350",
+        "clpBiMonthlyRebateCents": "4860",
+        "clpBiMonthlyFuelCents": "14550",
+        "clpBiMonthlyCents": "38040",
+        "clpMonthlyEqCents": "19020",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "162",
+        "clpAvgRateTenths": "1268",
+        "clpMarginalBasicTenths": "945",
+        "hkeMonthlyBasicCents": "12945",
+        "hkeMonthlyFuelCents": "7845",
+        "hkeMonthlyDiscountCents": "0",
+        "hkeSuperSaverApplied": "0",
+        "hkeMonthlyCents": "20790",
+        "hkeBiMonthlyEqCents": "41580",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "1386",
+        "hkeMarginalBasicTenths": "863",
+        "clpDisplayCents": "19020",
+        "hkeDisplayCents": "20790",
+        "biMonthlyDiffHkeMinusClpCents": "3540",
+        "annualDiffCents": "21240",
+        "diffHkeMinusClpCents": "1770",
+        "absDiffCents": "1770",
+        "cheaperCode": "1"
+      },
+      "derivation": [
+        "CLP (300 kWh / 2 mo): Basic 283500 - Rebate 48600 + Fuel 145500 = 380400 -> HK$380.40 / 2 mo -> HK$190.20 / mo",
+        "HKE (150 kWh / 1 mo, >100 kWh so no Super Saver): Basic 129450 + Fuel 78450 = 207900 -> HK$207.90 / mo (HK$415.80 / 2 mo)"
+      ]
+    },
+    {
+      "id": "HK-ELEC-03-SUMMER-AC-700-MONTHLY",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "CLP-2026-Block3-1400",
+        "HKE-2026-Block4-700"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "700",
+        "clpFuelTenths": "48.5",
+        "hkeFuelTenths": "52.3"
+      },
+      "expected": {
+        "biMonthlyKwh": "1400",
+        "clpBiMonthlyBasicCents": "152020",
+        "clpBiMonthlyRebateCents": "0",
+        "clpBiMonthlyFuelCents": "67900",
+        "clpBiMonthlyCents": "219920",
+        "clpMonthlyEqCents": "109960",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "0",
+        "clpAvgRateTenths": "1571",
+        "clpMarginalBasicTenths": "1237",
+        "hkeMonthlyBasicCents": "78335",
+        "hkeMonthlyFuelCents": "36610",
+        "hkeMonthlyDiscountCents": "0",
+        "hkeSuperSaverApplied": "0",
+        "hkeMonthlyCents": "114945",
+        "hkeBiMonthlyEqCents": "229890",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "1642",
+        "hkeMarginalBasicTenths": "1377",
+        "clpDisplayCents": "109960",
+        "hkeDisplayCents": "114945",
+        "biMonthlyDiffHkeMinusClpCents": "9970",
+        "annualDiffCents": "59820",
+        "diffHkeMinusClpCents": "4985",
+        "absDiffCents": "4985",
+        "cheaperCode": "1"
+      },
+      "derivation": [
+        "CLP (1400 kWh / 2 mo): HK$2,199.20 / 2 mo -> HK$1,099.60 / mo",
+        "HKE (700 kWh / 1 mo): HK$1,149.45 / mo -> HK$2,298.90 / 2 mo; CLP saves HK$598.20/yr"
+      ]
+    },
+    {
+      "id": "HK-ELEC-04-HIGH-USAGE-1200-MONTHLY",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "CLP-2026-Block4-2400",
+        "HKE-2026-Block6-1200"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "1200",
+        "clpFuelTenths": "48.5",
+        "hkeFuelTenths": "52.3"
+      },
+      "expected": {
+        "biMonthlyKwh": "2400",
+        "clpBiMonthlyBasicCents": "294200",
+        "clpBiMonthlyRebateCents": "0",
+        "clpBiMonthlyFuelCents": "116400",
+        "clpBiMonthlyCents": "410600",
+        "clpMonthlyEqCents": "205300",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "0",
+        "clpAvgRateTenths": "1711",
+        "clpMarginalBasicTenths": "1545",
+        "hkeMonthlyBasicCents": "156915",
+        "hkeMonthlyFuelCents": "62760",
+        "hkeMonthlyDiscountCents": "0",
+        "hkeSuperSaverApplied": "0",
+        "hkeMonthlyCents": "219675",
+        "hkeBiMonthlyEqCents": "439350",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "1831",
+        "hkeMarginalBasicTenths": "1655",
+        "clpDisplayCents": "205300",
+        "hkeDisplayCents": "219675",
+        "biMonthlyDiffHkeMinusClpCents": "28750",
+        "annualDiffCents": "172500",
+        "diffHkeMinusClpCents": "14375",
+        "absDiffCents": "14375",
+        "cheaperCode": "1"
+      },
+      "derivation": [
+        "CLP (2400 kWh / 2 mo): HK$4,106.00 / 2 mo -> HK$2,053.00 / mo",
+        "HKE (1200 kWh / 1 mo): HK$2,196.75 / mo -> HK$4,393.50 / 2 mo; CLP saves HK$1,725.00/yr"
+      ]
+    },
+    {
+      "id": "HK-ELEC-05-BIMONTHLY-VIEW-350",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "CLP-vs-HKE-BiMonthly-View"
+      ],
+      "input": {
+        "billingView": "bimonthly",
+        "monthlyKwh": "350",
+        "clpFuelTenths": "48.5",
+        "hkeFuelTenths": "52.3"
+      },
+      "expected": {
+        "biMonthlyKwh": "700",
+        "clpBiMonthlyBasicCents": "70170",
+        "clpBiMonthlyRebateCents": "0",
+        "clpBiMonthlyFuelCents": "33950",
+        "clpBiMonthlyCents": "104120",
+        "clpMonthlyEqCents": "52060",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "0",
+        "clpAvgRateTenths": "1487",
+        "clpMarginalBasicTenths": "1079",
+        "hkeMonthlyBasicCents": "33680",
+        "hkeMonthlyFuelCents": "18305",
+        "hkeMonthlyDiscountCents": "0",
+        "hkeSuperSaverApplied": "0",
+        "hkeMonthlyCents": "51985",
+        "hkeBiMonthlyEqCents": "103970",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "1485",
+        "hkeMarginalBasicTenths": "1141",
+        "clpDisplayCents": "104120",
+        "hkeDisplayCents": "103970",
+        "biMonthlyDiffHkeMinusClpCents": "-150",
+        "annualDiffCents": "900",
+        "diffHkeMinusClpCents": "-150",
+        "absDiffCents": "150",
+        "cheaperCode": "-1"
+      },
+      "derivation": [
+        "Bi-monthly view displays CLP HK$1,041.20 vs HKE HK$1,039.70 (diff = -150 cents)"
+      ]
+    },
+    {
+      "id": "HK-ELEC-06-ZERO-KWH-MIN-CHARGES",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "CLP-MinCharge-40",
+        "HKE-MinCharge-21.30"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "0",
+        "clpFuelTenths": "48.5",
+        "hkeFuelTenths": "52.3"
+      },
+      "expected": {
+        "biMonthlyKwh": "0",
+        "clpBiMonthlyBasicCents": "0",
+        "clpBiMonthlyRebateCents": "0",
+        "clpBiMonthlyFuelCents": "0",
+        "clpBiMonthlyCents": "4000",
+        "clpMonthlyEqCents": "2000",
+        "clpMinApplied": "1",
+        "clpRebateRateTenths": "0",
+        "clpAvgRateTenths": "0",
+        "clpMarginalBasicTenths": "945",
+        "hkeMonthlyBasicCents": "0",
+        "hkeMonthlyFuelCents": "0",
+        "hkeMonthlyDiscountCents": "0",
+        "hkeSuperSaverApplied": "0",
+        "hkeMonthlyCents": "2130",
+        "hkeBiMonthlyEqCents": "4260",
+        "hkeMinApplied": "1",
+        "hkeAvgRateTenths": "0",
+        "hkeMarginalBasicTenths": "863",
+        "clpDisplayCents": "2000",
+        "hkeDisplayCents": "2130",
+        "biMonthlyDiffHkeMinusClpCents": "260",
+        "annualDiffCents": "1560",
+        "diffHkeMinusClpCents": "130",
+        "absDiffCents": "130",
+        "cheaperCode": "1"
+      },
+      "derivation": [
+        "At 0 kWh, CLP applies HK$40.00 bi-monthly minimum (HK$20.00/mo); HKE applies HK$21.30 monthly minimum (HK$42.60/2 mo)"
+      ]
+    },
+    {
+      "id": "HK-ELEC-07-LOW-20KWH-BELOW-MIN-CHARGES",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "CLP-MinCharge-Threshold",
+        "HKE-SuperSaver-MinCharge-Floor"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "10",
+        "clpFuelTenths": "48.5",
+        "hkeFuelTenths": "52.3"
+      },
+      "expected": {
+        "biMonthlyKwh": "20",
+        "clpBiMonthlyBasicCents": "1890",
+        "clpBiMonthlyRebateCents": "344",
+        "clpBiMonthlyFuelCents": "970",
+        "clpBiMonthlyCents": "4000",
+        "clpMonthlyEqCents": "2000",
+        "clpMinApplied": "1",
+        "clpRebateRateTenths": "172",
+        "clpAvgRateTenths": "2000",
+        "clpMarginalBasicTenths": "945",
+        "hkeMonthlyBasicCents": "863",
+        "hkeMonthlyFuelCents": "523",
+        "hkeMonthlyDiscountCents": "69",
+        "hkeSuperSaverApplied": "1",
+        "hkeMonthlyCents": "2130",
+        "hkeBiMonthlyEqCents": "4260",
+        "hkeMinApplied": "1",
+        "hkeAvgRateTenths": "2130",
+        "hkeMarginalBasicTenths": "863",
+        "clpDisplayCents": "2000",
+        "hkeDisplayCents": "2130",
+        "biMonthlyDiffHkeMinusClpCents": "260",
+        "annualDiffCents": "1560",
+        "diffHkeMinusClpCents": "130",
+        "absDiffCents": "130",
+        "cheaperCode": "1"
+      },
+      "derivation": [
+        "CLP (20 kWh / 2 mo): subtotal = 25160 < 40000 -> min charge HK$40.00",
+        "HKE (10 kWh / 1 mo): subtotal = 13860, 5% Super Saver = 693 (HK$0.69), after discount 13167 < 21300 -> min charge HK$21.30 still applies"
+      ]
+    },
+    {
+      "id": "HK-ELEC-08-HKE-SUPERSAVER-100KWH-5PCT",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "CLP-2026-Energy-Saving-Rebate-1-200",
+        "HKE-2026-Super-Saver-Discount-5pct"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "100",
+        "clpFuelTenths": "48.5",
+        "hkeFuelTenths": "52.3"
+      },
+      "expected": {
+        "biMonthlyKwh": "200",
+        "clpBiMonthlyBasicCents": "18900",
+        "clpBiMonthlyRebateCents": "3440",
+        "clpBiMonthlyFuelCents": "9700",
+        "clpBiMonthlyCents": "25160",
+        "clpMonthlyEqCents": "12580",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "172",
+        "clpAvgRateTenths": "1258",
+        "clpMarginalBasicTenths": "945",
+        "hkeMonthlyBasicCents": "8630",
+        "hkeMonthlyFuelCents": "5230",
+        "hkeMonthlyDiscountCents": "693",
+        "hkeSuperSaverApplied": "1",
+        "hkeMonthlyCents": "13167",
+        "hkeBiMonthlyEqCents": "26334",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "1317",
+        "hkeMarginalBasicTenths": "863",
+        "clpDisplayCents": "12580",
+        "hkeDisplayCents": "13167",
+        "biMonthlyDiffHkeMinusClpCents": "1174",
+        "annualDiffCents": "7044",
+        "diffHkeMinusClpCents": "587",
+        "absDiffCents": "587",
+        "cheaperCode": "1"
+      },
+      "derivation": [
+        "CLP (200 kWh / 2 mo): Basic 189000 - Rebate 34400 + Fuel 97000 = 251600 -> HK$251.60 / 2 mo -> HK$125.80 / mo",
+        "HKE (100 kWh / 1 mo): Basic HK$86.30 + Fuel HK$52.30 = HK$138.60; 5% Super Saver Discount = -HK$6.93 -> HK$131.67 / mo (HK$263.34 / 2 mo)"
+      ]
+    },
+    {
+      "id": "HK-ELEC-09-CLP-REBATE-BOUNDARY-200KWH-152",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "CLP-2026-Energy-Saving-Rebate-301-400"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "200",
+        "clpFuelTenths": "48.5",
+        "hkeFuelTenths": "52.3"
+      },
+      "expected": {
+        "biMonthlyKwh": "400",
+        "clpBiMonthlyBasicCents": "37800",
+        "clpBiMonthlyRebateCents": "6080",
+        "clpBiMonthlyFuelCents": "19400",
+        "clpBiMonthlyCents": "51120",
+        "clpMonthlyEqCents": "25560",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "152",
+        "clpAvgRateTenths": "1278",
+        "clpMarginalBasicTenths": "945",
+        "hkeMonthlyBasicCents": "17955",
+        "hkeMonthlyFuelCents": "10460",
+        "hkeMonthlyDiscountCents": "0",
+        "hkeSuperSaverApplied": "0",
+        "hkeMonthlyCents": "28415",
+        "hkeBiMonthlyEqCents": "56830",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "1421",
+        "hkeMarginalBasicTenths": "1002",
+        "clpDisplayCents": "25560",
+        "hkeDisplayCents": "28415",
+        "biMonthlyDiffHkeMinusClpCents": "5710",
+        "annualDiffCents": "34260",
+        "diffHkeMinusClpCents": "2855",
+        "absDiffCents": "2855",
+        "cheaperCode": "1"
+      },
+      "derivation": [
+        "CLP (400 kWh / 2 mo): exact top of 301-400 rebate tier (15.2¢); HK$511.20 / 2 mo -> HK$255.60 / mo",
+        "HKE (200 kWh / 1 mo): HK$284.15 / mo -> HK$568.30 / 2 mo"
+      ]
+    },
+    {
+      "id": "HK-ELEC-10-CLP-REBATE-CLIFF-201KWH-ZERO",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "CLP-2026-Block2-402-Rebate-Cliff"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "201",
+        "clpFuelTenths": "48.5",
+        "hkeFuelTenths": "52.3"
+      },
+      "expected": {
+        "biMonthlyKwh": "402",
+        "clpBiMonthlyBasicCents": "38016",
+        "clpBiMonthlyRebateCents": "0",
+        "clpBiMonthlyFuelCents": "19497",
+        "clpBiMonthlyCents": "57513",
+        "clpMonthlyEqCents": "28757",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "0",
+        "clpAvgRateTenths": "1431",
+        "clpMarginalBasicTenths": "1079",
+        "hkeMonthlyBasicCents": "18055",
+        "hkeMonthlyFuelCents": "10512",
+        "hkeMonthlyDiscountCents": "0",
+        "hkeSuperSaverApplied": "0",
+        "hkeMonthlyCents": "28568",
+        "hkeBiMonthlyEqCents": "57136",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "1421",
+        "hkeMarginalBasicTenths": "1002",
+        "clpDisplayCents": "28757",
+        "hkeDisplayCents": "28568",
+        "biMonthlyDiffHkeMinusClpCents": "-377",
+        "annualDiffCents": "2262",
+        "diffHkeMinusClpCents": "-189",
+        "absDiffCents": "189",
+        "cheaperCode": "-1"
+      },
+      "derivation": [
+        "CLP (402 kWh / 2 mo): crosses 400 kWh cliff -> rebate 0; HK$575.13 / 2 mo -> HK$287.57 / mo",
+        "HKE (201 kWh / 1 mo): HK$285.68 / mo -> HK$571.36 / 2 mo; exact bi-monthly diff = -377 cents"
+      ]
+    },
+    {
+      "id": "HK-ELEC-11-HKE-BLOCK2-300KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "HKE-2026-Block2-Boundary-300"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "300",
+        "clpFuelTenths": "48.5",
+        "hkeFuelTenths": "52.3"
+      },
+      "expected": {
+        "biMonthlyKwh": "600",
+        "clpBiMonthlyBasicCents": "59380",
+        "clpBiMonthlyRebateCents": "0",
+        "clpBiMonthlyFuelCents": "29100",
+        "clpBiMonthlyCents": "88480",
+        "clpMonthlyEqCents": "44240",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "0",
+        "clpAvgRateTenths": "1475",
+        "clpMarginalBasicTenths": "1079",
+        "hkeMonthlyBasicCents": "27975",
+        "hkeMonthlyFuelCents": "15690",
+        "hkeMonthlyDiscountCents": "0",
+        "hkeSuperSaverApplied": "0",
+        "hkeMonthlyCents": "43665",
+        "hkeBiMonthlyEqCents": "87330",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "1456",
+        "hkeMarginalBasicTenths": "1002",
+        "clpDisplayCents": "44240",
+        "hkeDisplayCents": "43665",
+        "biMonthlyDiffHkeMinusClpCents": "-1150",
+        "annualDiffCents": "6900",
+        "diffHkeMinusClpCents": "-575",
+        "absDiffCents": "575",
+        "cheaperCode": "-1"
+      },
+      "derivation": [
+        "CLP (600 kWh / 2 mo): HK$884.80 / 2 mo -> HK$442.40 / mo",
+        "HKE (300 kWh / 1 mo): HK$436.65 / mo -> HK$873.30 / 2 mo"
+      ]
+    },
+    {
+      "id": "HK-ELEC-12-HKE-BLOCK3-500KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "CLP-2026-Block2-Top-1000",
+        "HKE-2026-Block3-Top-500"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "500",
+        "clpFuelTenths": "48.5",
+        "hkeFuelTenths": "52.3"
+      },
+      "expected": {
+        "biMonthlyKwh": "1000",
+        "clpBiMonthlyBasicCents": "102540",
+        "clpBiMonthlyRebateCents": "0",
+        "clpBiMonthlyFuelCents": "48500",
+        "clpBiMonthlyCents": "151040",
+        "clpMonthlyEqCents": "75520",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "0",
+        "clpAvgRateTenths": "1510",
+        "clpMarginalBasicTenths": "1079",
+        "hkeMonthlyBasicCents": "50795",
+        "hkeMonthlyFuelCents": "26150",
+        "hkeMonthlyDiscountCents": "0",
+        "hkeSuperSaverApplied": "0",
+        "hkeMonthlyCents": "76945",
+        "hkeBiMonthlyEqCents": "153890",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "1539",
+        "hkeMarginalBasicTenths": "1141",
+        "clpDisplayCents": "75520",
+        "hkeDisplayCents": "76945",
+        "biMonthlyDiffHkeMinusClpCents": "2850",
+        "annualDiffCents": "17100",
+        "diffHkeMinusClpCents": "1425",
+        "absDiffCents": "1425",
+        "cheaperCode": "1"
+      },
+      "derivation": [
+        "CLP (1000 kWh / 2 mo): HK$1,510.40 / 2 mo -> HK$755.20 / mo",
+        "HKE (500 kWh / 1 mo): HK$769.45 / mo -> HK$1,538.90 / 2 mo"
+      ]
+    },
+    {
+      "id": "HK-ELEC-13-TOP-BLOCK7-2500KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "CLP-2026-Block7-Over4200",
+        "HKE-2026-Block7-Over1500"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "2500",
+        "clpFuelTenths": "48.5",
+        "hkeFuelTenths": "52.3"
+      },
+      "expected": {
+        "biMonthlyKwh": "5000",
+        "clpBiMonthlyBasicCents": "768460",
+        "clpBiMonthlyRebateCents": "0",
+        "clpBiMonthlyFuelCents": "242500",
+        "clpBiMonthlyCents": "1010960",
+        "clpMonthlyEqCents": "505480",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "0",
+        "clpAvgRateTenths": "2022",
+        "clpMarginalBasicTenths": "1890",
+        "hkeMonthlyBasicCents": "385965",
+        "hkeMonthlyFuelCents": "130750",
+        "hkeMonthlyDiscountCents": "0",
+        "hkeSuperSaverApplied": "0",
+        "hkeMonthlyCents": "516715",
+        "hkeBiMonthlyEqCents": "1033430",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "2067",
+        "hkeMarginalBasicTenths": "1794",
+        "clpDisplayCents": "505480",
+        "hkeDisplayCents": "516715",
+        "biMonthlyDiffHkeMinusClpCents": "22470",
+        "annualDiffCents": "134820",
+        "diffHkeMinusClpCents": "11235",
+        "absDiffCents": "11235",
+        "cheaperCode": "1"
+      },
+      "derivation": [
+        "CLP (5000 kWh / 2 mo): HK$10,109.60 / 2 mo -> HK$5,054.80 / mo",
+        "HKE (2500 kWh / 1 mo): HK$5,167.15 / mo -> HK$10,334.30 / 2 mo"
+      ]
+    },
+    {
+      "id": "HK-ELEC-14-JAN-2026-BASELINE-FUEL",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "CLP-Jan2026-FCA-39.4",
+        "HKE-Jan2026-FCC-35.4"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "275",
+        "clpFuelTenths": "39.4",
+        "hkeFuelTenths": "35.4"
+      },
+      "expected": {
+        "biMonthlyKwh": "550",
+        "clpBiMonthlyBasicCents": "53985",
+        "clpBiMonthlyRebateCents": "0",
+        "clpBiMonthlyFuelCents": "21670",
+        "clpBiMonthlyCents": "75655",
+        "clpMonthlyEqCents": "37828",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "0",
+        "clpAvgRateTenths": "1376",
+        "clpMarginalBasicTenths": "1079",
+        "hkeMonthlyBasicCents": "25470",
+        "hkeMonthlyFuelCents": "9735",
+        "hkeMonthlyDiscountCents": "0",
+        "hkeSuperSaverApplied": "0",
+        "hkeMonthlyCents": "35205",
+        "hkeBiMonthlyEqCents": "70410",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "1280",
+        "hkeMarginalBasicTenths": "1002",
+        "clpDisplayCents": "37828",
+        "hkeDisplayCents": "35205",
+        "biMonthlyDiffHkeMinusClpCents": "-5245",
+        "annualDiffCents": "31470",
+        "diffHkeMinusClpCents": "-2623",
+        "absDiffCents": "2623",
+        "cheaperCode": "-1"
+      },
+      "derivation": [
+        "Typical 3-person HK household (275 kWh/mo) at Jan 2026 baseline fuel (CLP 39.4¢, HKE 35.4¢)",
+        "CLP (550 kWh / 2 mo): HK$756.55 / 2 mo -> HK$378.28 / mo; HKE: HK$352.05 / mo -> HK$704.10 / 2 mo"
+      ]
+    },
+    {
+      "id": "HK-ELEC-15-EXACT-TIE-150KWH-CUSTOM-FUEL",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "CLP-vs-HKE-Exact-BiMonthly-Tie"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "150",
+        "clpFuelTenths": "48.0",
+        "hkeFuelTenths": "40.0"
+      },
+      "expected": {
+        "biMonthlyKwh": "300",
+        "clpBiMonthlyBasicCents": "28350",
+        "clpBiMonthlyRebateCents": "4860",
+        "clpBiMonthlyFuelCents": "14400",
+        "clpBiMonthlyCents": "37890",
+        "clpMonthlyEqCents": "18945",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "162",
+        "clpAvgRateTenths": "1263",
+        "clpMarginalBasicTenths": "945",
+        "hkeMonthlyBasicCents": "12945",
+        "hkeMonthlyFuelCents": "6000",
+        "hkeMonthlyDiscountCents": "0",
+        "hkeSuperSaverApplied": "0",
+        "hkeMonthlyCents": "18945",
+        "hkeBiMonthlyEqCents": "37890",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "1263",
+        "hkeMarginalBasicTenths": "863",
+        "clpDisplayCents": "18945",
+        "hkeDisplayCents": "18945",
+        "biMonthlyDiffHkeMinusClpCents": "0",
+        "annualDiffCents": "0",
+        "diffHkeMinusClpCents": "0",
+        "absDiffCents": "0",
+        "cheaperCode": "0"
+      },
+      "derivation": [
+        "CLP (300 kWh / 2 mo): 94.5 - 16.2 + 48.0 = 126.3¢ -> HK$378.90 / 2 mo (HK$189.45 / mo)",
+        "HKE (150 kWh / 1 mo, no Super Saver): 86.3 + 40.0 = 126.3¢ -> HK$189.45 / mo (HK$378.90 / 2 mo); exact tie (cheaperCode = 0)"
+      ]
+    },
+    {
+      "id": "HK-ELEC-16-MAX-BOUNDARY-10000KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "CLP-HKE-Max-Input-Boundary"
+      ],
+      "input": {
+        "billingView": "bimonthly",
+        "monthlyKwh": "10000",
+        "clpFuelTenths": "200.0",
+        "hkeFuelTenths": "200.0"
+      },
+      "expected": {
+        "biMonthlyKwh": "20000",
+        "clpBiMonthlyBasicCents": "3603460",
+        "clpBiMonthlyRebateCents": "0",
+        "clpBiMonthlyFuelCents": "4000000",
+        "clpBiMonthlyCents": "7603460",
+        "clpMonthlyEqCents": "3801730",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "0",
+        "clpAvgRateTenths": "3802",
+        "clpMarginalBasicTenths": "1890",
+        "hkeMonthlyBasicCents": "1731465",
+        "hkeMonthlyFuelCents": "2000000",
+        "hkeMonthlyDiscountCents": "0",
+        "hkeSuperSaverApplied": "0",
+        "hkeMonthlyCents": "3731465",
+        "hkeBiMonthlyEqCents": "7462930",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "3731",
+        "hkeMarginalBasicTenths": "1794",
+        "clpDisplayCents": "7603460",
+        "hkeDisplayCents": "7462930",
+        "biMonthlyDiffHkeMinusClpCents": "-140530",
+        "annualDiffCents": "843180",
+        "diffHkeMinusClpCents": "-140530",
+        "absDiffCents": "140530",
+        "cheaperCode": "-1"
+      },
+      "derivation": [
+        "CLP (20000 kWh / 2 mo): HK$76,034.60 / 2 mo; HKE (10000 kWh / 1 mo): HK$37,314.65 / mo (HK$74,629.30 / 2 mo)"
+      ]
+    },
+    {
+      "id": "HK-ELEC-17-NO-FALSE-TIE-101KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "P1-02-Exact-BiMonthly-Winner-No-False-Rounding-Tie"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "101",
+        "clpFuelTenths": "30.2",
+        "hkeFuelTenths": "22.2"
+      },
+      "expected": {
+        "biMonthlyKwh": "202",
+        "clpBiMonthlyBasicCents": "19089",
+        "clpBiMonthlyRebateCents": "3272",
+        "clpBiMonthlyFuelCents": "6100",
+        "clpBiMonthlyCents": "21917",
+        "clpMonthlyEqCents": "10959",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "162",
+        "clpAvgRateTenths": "1085",
+        "clpMarginalBasicTenths": "945",
+        "hkeMonthlyBasicCents": "8716",
+        "hkeMonthlyFuelCents": "2242",
+        "hkeMonthlyDiscountCents": "0",
+        "hkeSuperSaverApplied": "0",
+        "hkeMonthlyCents": "10959",
+        "hkeBiMonthlyEqCents": "21918",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "1085",
+        "hkeMarginalBasicTenths": "863",
+        "clpDisplayCents": "10959",
+        "hkeDisplayCents": "10959",
+        "biMonthlyDiffHkeMinusClpCents": "1",
+        "annualDiffCents": "6",
+        "diffHkeMinusClpCents": "0",
+        "absDiffCents": "0",
+        "cheaperCode": "1"
+      },
+      "derivation": [
+        "CLP (202 kWh / 2 mo): 190890 - 32724 + 61004 = 219170 -> 21917 cents / 2 mo -> round(21917/2) = 10959 cents / mo",
+        "HKE (101 kWh / 1 mo, >100 kWh): 87163 + 22422 = 109585 -> 10959 cents / mo -> 21918 cents / 2 mo",
+        "Exact bi-monthly comparison: 21918 - 21917 = +1 cent -> CLP is cheaper (cheaperCode = 1, annualDiffCents = 6), NOT a false rounding tie!"
+      ]
+    },
+    {
+      "id": "HK-ELEC-18-SUPERSAVER-SINGLE-ROUND-38KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "P1-03-Single-Rounding-5pct-Super-Saver-38kWh"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "38",
+        "clpFuelTenths": "48.5",
+        "hkeFuelTenths": "52.3"
+      },
+      "expected": {
+        "biMonthlyKwh": "76",
+        "clpBiMonthlyBasicCents": "7182",
+        "clpBiMonthlyRebateCents": "1307",
+        "clpBiMonthlyFuelCents": "3686",
+        "clpBiMonthlyCents": "9561",
+        "clpMonthlyEqCents": "4781",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "172",
+        "clpAvgRateTenths": "1258",
+        "clpMarginalBasicTenths": "945",
+        "hkeMonthlyBasicCents": "3279",
+        "hkeMonthlyFuelCents": "1987",
+        "hkeMonthlyDiscountCents": "263",
+        "hkeSuperSaverApplied": "1",
+        "hkeMonthlyCents": "5003",
+        "hkeBiMonthlyEqCents": "10006",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "1317",
+        "hkeMarginalBasicTenths": "863",
+        "clpDisplayCents": "4781",
+        "hkeDisplayCents": "5003",
+        "biMonthlyDiffHkeMinusClpCents": "445",
+        "annualDiffCents": "2670",
+        "diffHkeMinusClpCents": "222",
+        "absDiffCents": "222",
+        "cheaperCode": "1"
+      },
+      "derivation": [
+        "HKE (38 kWh / 1 mo): 38 * (863 + 523) = 52668 tenth-cents -> * 95 / 1000 = 5003.46 cents -> single HALF_UP = 5003 cents (HK$50.03, NOT HK$50.04 from double-rounding!)"
+      ]
+    },
+    {
+      "id": "HK-ELEC-19-SUPERSAVER-SINGLE-ROUND-17KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "hk-elec-2026-01-01",
+      "sourceRefs": [
+        "P1-03-Single-Rounding-5pct-Super-Saver-17kWh"
+      ],
+      "input": {
+        "billingView": "monthly",
+        "monthlyKwh": "17",
+        "clpFuelTenths": "56.1",
+        "hkeFuelTenths": "54.1"
+      },
+      "expected": {
+        "biMonthlyKwh": "34",
+        "clpBiMonthlyBasicCents": "3213",
+        "clpBiMonthlyRebateCents": "585",
+        "clpBiMonthlyFuelCents": "1907",
+        "clpBiMonthlyCents": "4536",
+        "clpMonthlyEqCents": "2268",
+        "clpMinApplied": "0",
+        "clpRebateRateTenths": "172",
+        "clpAvgRateTenths": "1334",
+        "clpMarginalBasicTenths": "945",
+        "hkeMonthlyBasicCents": "1467",
+        "hkeMonthlyFuelCents": "920",
+        "hkeMonthlyDiscountCents": "119",
+        "hkeSuperSaverApplied": "1",
+        "hkeMonthlyCents": "2267",
+        "hkeBiMonthlyEqCents": "4534",
+        "hkeMinApplied": "0",
+        "hkeAvgRateTenths": "1334",
+        "hkeMarginalBasicTenths": "863",
+        "clpDisplayCents": "2268",
+        "hkeDisplayCents": "2267",
+        "biMonthlyDiffHkeMinusClpCents": "-2",
+        "annualDiffCents": "12",
+        "diffHkeMinusClpCents": "-1",
+        "absDiffCents": "1",
+        "cheaperCode": "-1"
+      },
+      "derivation": [
+        "HKE (17 kWh / 1 mo, 54.1¢ fuel): 17 * (863 + 541) = 23868 tenth-cents -> * 95 / 1000 = 2267.46 -> single HALF_UP = 2267 cents (HK$22.67/mo, HK$45.34/2mo)",
+        "CLP (34 kWh / 2 mo, 56.1¢ fuel): 34 * (945 - 172 + 561) = 45356 -> 4536 cents/2mo (HK$22.68/mo); HKE cheaper by HK$0.12/yr (cheaperCode = -1)"
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "HK-ELEC-AMOUNT-001: Exact tenth-cent fuel rate parser (0.0..200.0 cents/kWh) accepting 1-decimal dot notation and rejecting commas, 2-decimal sub-tenths, and negatives",
+      "digits": 1,
+      "decimal": ".",
+      "allowGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "min": "0",
+      "max": "2000",
+      "grouped": [
+        "1,00.0",
+        null
+      ],
+      "extra": [
+        [
+          "48.5",
+          485
+        ],
+        [
+          "52.3",
+          523
+        ],
+        [
+          "0.0",
+          0
+        ],
+        [
+          "200.0",
+          2000
+        ],
+        [
+          "48.55",
+          null
+        ],
+        [
+          "200.1",
+          null
+        ],
+        [
+          "-1.0",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "monthlyKwhField": {
+        "basis": "HK-ELEC-FIELD-KWH-001: monthlyKwh accepts 0..10000 and retracts clpMonthlyEqCents on empty, negative, fractional, or >10000",
+        "field": "monthlyKwh",
+        "outputId": "clpMonthlyEqCents",
+        "valid": [
+          "350",
+          52060
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "350.5",
+            null
+          ],
+          [
+            "10001",
+            null
+          ],
+          [
+            "0",
+            2000
+          ],
+          [
+            "700",
+            109960
+          ]
+        ]
+      },
+      "clpFuelField": {
+        "basis": "HK-ELEC-FIELD-CLPFUEL-001: clpFuelTenths accepts 0.0..200.0 cents/kWh and retracts clpBiMonthlyCents on empty, negative, 2-decimal, or >200.0",
+        "field": "clpFuelTenths",
+        "outputId": "clpBiMonthlyCents",
+        "valid": [
+          "48.5",
+          104120
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.1",
+            null
+          ],
+          [
+            "48.55",
+            null
+          ],
+          [
+            "200.1",
+            null
+          ],
+          [
+            "0.0",
+            70170
+          ],
+          [
+            "200.0",
+            210170
+          ]
+        ]
+      },
+      "hkeFuelField": {
+        "basis": "HK-ELEC-FIELD-HKEFUEL-001: hkeFuelTenths accepts 0.0..200.0 cents/kWh and retracts hkeMonthlyCents on empty, negative, 2-decimal, or >200.0",
+        "field": "hkeFuelTenths",
+        "outputId": "hkeMonthlyCents",
+        "valid": [
+          "52.3",
+          51985
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.1",
+            null
+          ],
+          [
+            "52.35",
+            null
+          ],
+          [
+            "200.1",
+            null
+          ],
+          [
+            "0.0",
+            33680
+          ],
+          [
+            "200.0",
+            103680
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "hkeSuperSaver100Cliff": {
+        "basis": "HK-ELEC-BOUNDARY-SUPERSAVER-100: Crossing HK Electric 100 kWh 5% Super Saver Discount threshold (99 -> 100 -> 101 kWh/mo)",
+        "field": "monthlyKwh",
+        "outputId": "hkeMonthlyCents",
+        "before": [
+          "99",
+          13035
+        ],
+        "at": [
+          "100",
+          13167
+        ],
+        "after": [
+          "101",
+          13999
+        ]
+      },
+      "clpRebate400Cliff": {
+        "basis": "HK-ELEC-BOUNDARY-400: Crossing CLP 400 kWh bi-monthly Energy Saving Rebate cliff (199 -> 200 -> 201 kWh/mo)",
+        "field": "monthlyKwh",
+        "outputId": "clpBiMonthlyCents",
+        "before": [
+          "199",
+          50864
+        ],
+        "at": [
+          "200",
+          51120
+        ],
+        "after": [
+          "201",
+          57513
+        ]
+      },
+      "hkeBlock1Boundary150": {
+        "basis": "HK-ELEC-BOUNDARY-150: Crossing HKE 150 kWh monthly Block 1 -> Block 2 boundary (149 -> 150 -> 151 kWh/mo)",
+        "field": "monthlyKwh",
+        "outputId": "hkeMonthlyCents",
+        "before": [
+          "149",
+          20651
+        ],
+        "at": [
+          "150",
+          20790
+        ],
+        "after": [
+          "151",
+          20943
+        ]
+      },
+      "clpMinCharge40": {
+        "basis": "HK-ELEC-BOUNDARY-CLPMIN: CLP HK$40.00 bi-monthly minimum charge threshold transition (15 -> 16 kWh/mo)",
+        "field": "monthlyKwh",
+        "outputId": "clpMinApplied",
+        "before": [
+          "15",
+          1
+        ],
+        "at": [
+          "16",
+          0
+        ],
+        "after": [
+          "17",
+          0
+        ]
+      },
+      "hkeMinCharge2130": {
+        "basis": "HK-ELEC-BOUNDARY-HKEMIN: HKE HK$21.30 monthly minimum charge threshold transition with 5% Super Saver Discount (16 -> 17 kWh/mo)",
+        "field": "monthlyKwh",
+        "outputId": "hkeMinApplied",
+        "before": [
+          "16",
+          1
+        ],
+        "at": [
+          "17",
+          0
+        ],
+        "after": [
+          "18",
+          0
+        ]
+      }
+    }
+  }
+}
