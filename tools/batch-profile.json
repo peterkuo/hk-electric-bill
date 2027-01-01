@@ -42,27 +42,27 @@
     },
     "hkeSuperSaver100Cliff": {
       "kind": "boundary",
-      "basis": "HK-ELEC-BOUNDARY-SUPERSAVER-100: Crossing HK Electric 100 kWh 5% Super Saver Discount threshold (99 -> 100 -> 101 kWh/mo)",
+      "basis": "HK-ELEC-BOUNDARY-SUPERSAVER-100: Crossing HK Electric 2027 100 kWh 5% Super Saver Discount threshold (99 -> 100 -> 101 kWh/mo)",
       "regional": true
     },
     "clpRebate400Cliff": {
       "kind": "boundary",
-      "basis": "HK-ELEC-BOUNDARY-400: Crossing CLP 400 kWh bi-monthly Energy Saving Rebate cliff (199 -> 200 -> 201 kWh/mo)",
+      "basis": "HK-ELEC-BOUNDARY-400: Crossing CLP 2027 400 kWh bi-monthly Energy Saving Rebate cliff (199 -> 200 -> 201 kWh/mo)",
       "regional": true
     },
     "hkeBlock1Boundary150": {
       "kind": "boundary",
-      "basis": "HK-ELEC-BOUNDARY-150: Crossing HKE 150 kWh monthly Block 1 -> Block 2 boundary (149 -> 150 -> 151 kWh/mo)",
+      "basis": "HK-ELEC-BOUNDARY-150: Crossing HKE 2027 150 kWh monthly Block 1 -> Block 2 boundary (149 -> 150 -> 151 kWh/mo)",
       "regional": true
     },
     "clpMinCharge40": {
       "kind": "boundary",
-      "basis": "HK-ELEC-BOUNDARY-CLPMIN: CLP HK$40.00 bi-monthly minimum charge threshold transition (15 -> 16 kWh/mo)",
+      "basis": "HK-ELEC-BOUNDARY-CLPMIN: CLP HK$40.00 bi-monthly minimum charge threshold transition at Jan 2027 fuel 42.0¢ (16 -> 17 kWh/mo)",
       "regional": true
     },
-    "hkeMinCharge2130": {
+    "hkeMinCharge2150": {
       "kind": "boundary",
-      "basis": "HK-ELEC-BOUNDARY-HKEMIN: HKE HK$21.30 monthly minimum charge threshold transition with 5% Super Saver Discount (16 -> 17 kWh/mo)",
+      "basis": "HK-ELEC-BOUNDARY-HKEMIN: HKE 2027 HK$21.50 monthly minimum charge threshold transition with 5% Super Saver Discount at Jan 2027 fuel 47.3¢ (16 -> 17 kWh/mo)",
       "regional": true
     }
   }

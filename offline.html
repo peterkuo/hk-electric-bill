@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="香港 2026 中華電力（CLP 雙月 7 段累進＋節能回扣）與香港電燈（HKE 單月 7 段累進）住宅電費及每月燃料調整費離線精算比較器。">
+  <meta name="description" content="香港 2027 中華電力（CLP 雙月 7 段累進＋節能回扣）與香港電燈（HKE 單月 7 段累進）住宅電費及每月燃料調整費離線精算比較器。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="香港電費計算機（中電 CLP／港燈 HKE）— 2026 住宅累進電價">
-  <meta property="og:description" content="100% 離線精算香港 2026 中電 CLP（雙月 7 段＋節能回扣）與港燈 HKE（單月 7 段）住宅基本電價、燃料調整費、最低收費與每度均價比較。">
-  <title>香港電費計算機（中電 CLP／港燈 HKE）— 2026 住宅累進電價</title>
+  <meta property="og:title" content="香港電費計算機（中電 CLP／港燈 HKE）— 2027 住宅累進電價">
+  <meta property="og:description" content="100% 離線精算香港 2027 中電 CLP（雙月 7 段＋節能回扣）與港燈 HKE（單月 7 段）住宅基本電價、燃料調整費、最低收費與每度均價比較。">
+  <title>香港電費計算機（中電 CLP／港燈 HKE）— 2027 住宅累進電價</title>
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -876,7 +876,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
         <div class="title-row">
           <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
           <strong id="appTitle" data-text="appTitle">香港電費計算機（中電 CLP／港燈 HKE）</strong>
-          <span class="region-pill" data-text="regionBadge">HK · 2026 電價</span>
+          <span class="region-pill" data-text="regionBadge">HK · 2027 電價</span>
         </div>
         <span class="ver-wrap" dir="ltr">
           <small id="version"></small>
@@ -893,7 +893,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
     </header>
 
     <div id="lawReview" class="law-banner" role="status" hidden>
-      <span data-text="lawReviewText">香港兩電 2026 年度電價檢視期已屆，請於 clp.com.hk 及 hkelectric.com 核對最新基本電價與每月燃料調整費。</span>
+      <span data-text="lawReviewText">香港兩電 2027 年度電價檢視期已屆，請於 clp.com.hk 及 hkelectric.com 核對最新基本電價與每月燃料調整費。</span>
     </div>
 
     <div id="storageBanner" class="storage-banner" role="status" hidden>
@@ -911,47 +911,47 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
         <section class="card hero-card" aria-live="polite">
           <div class="hero-head">
             <span class="label" data-text="heroLabel">同等用電量：中電 CLP vs 港燈 HKE 住宅電費比較</span>
-            <span id="statusPill" class="status-pill" data-status="hke">港燈較平</span>
+            <span id="statusPill" class="status-pill" data-status="clp">中電較平</span>
           </div>
 
           <div class="hero-metric">
-            <output id="heroVerdictOut" class="num">港燈 HKE 較平 HK$0.75／月</output>
-            <span id="heroSubCompareOut" class="sub-metric num">中電 HK$520.60（均價 148.7 仙／度）vs 港燈 HK$519.85（均價 148.5 仙／度）</span>
+            <output id="heroVerdictOut" class="num">中電 CLP 較平 HK$8.00／月</output>
+            <span id="heroSubCompareOut" class="sub-metric num">中電 HK$497.85（均價 142.2 仙／度）vs 港燈 HK$505.85（均價 144.5 仙／度）</span>
           </div>
 
           <div class="compare-bars" aria-hidden="true">
             <div id="barsHeadingOut" class="bars-title">每月等值電費比較（港元，含基本電價、回扣及燃料費）</div>
-            <div id="barRowClp" class="bar-row">
+            <div id="barRowClp" class="bar-row is-winner-clp">
               <span class="bar-label" data-text="barClpLabel">中電 CLP（九龍/新界）</span>
-              <div class="bar-track"><span id="barClpFill" class="bar-fill bar-clp" style="width:100%"></span></div>
-              <strong id="barClpVal" class="bar-val num" dir="ltr">HK$520.60</strong>
+              <div class="bar-track"><span id="barClpFill" class="bar-fill bar-clp" style="width:98.4%"></span></div>
+              <strong id="barClpVal" class="bar-val num" dir="ltr">HK$497.85</strong>
             </div>
-            <div id="barRowHke" class="bar-row is-winner-hke">
+            <div id="barRowHke" class="bar-row">
               <span class="bar-label" data-text="barHkeLabel">港燈 HKE（港島/南丫）</span>
-              <div class="bar-track"><span id="barHkeFill" class="bar-fill bar-hke" style="width:99.9%"></span></div>
-              <strong id="barHkeVal" class="bar-val num" dir="ltr">HK$519.85</strong>
+              <div class="bar-track"><span id="barHkeFill" class="bar-fill bar-hke" style="width:100%"></span></div>
+              <strong id="barHkeVal" class="bar-val num" dir="ltr">HK$505.85</strong>
             </div>
           </div>
 
           <div class="hero-foot-grid">
             <div class="foot-cell">
               <span class="muted" data-text="kpiClpBreakLabel">中電 CLP 雙月帳單拆解</span>
-              <strong id="clpBreakOut" class="num" dir="ltr">HK$1,041.20</strong>
-              <small id="clpBreakSub" class="cell-sub num">基本 HK$701.70 · 燃料 HK$339.50</small>
+              <strong id="clpBreakOut" class="num" dir="ltr">HK$995.70</strong>
+              <small id="clpBreakSub" class="cell-sub num">基本 HK$701.70 · 燃料 HK$294.00</small>
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiHkeBreakLabel">港燈 HKE 單月帳單拆解</span>
-              <strong id="hkeBreakOut" class="num" dir="ltr">HK$519.85</strong>
-              <small id="hkeBreakSub" class="cell-sub num">基本 HK$336.80 · 燃料 HK$183.05</small>
+              <strong id="hkeBreakOut" class="num" dir="ltr">HK$505.85</strong>
+              <small id="hkeBreakSub" class="cell-sub num">基本 HK$340.30 · 燃料 HK$165.55</small>
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiAvgRateLabel">實付每度平均電價</span>
-              <strong id="avgRateOut" class="num">中電 148.7 仙 · 港燈 148.5 仙</strong>
-              <small id="avgRateSub" class="cell-sub num">邊際基本電價：中電 107.9 仙 · 港燈 114.1 仙</small>
+              <strong id="avgRateOut" class="num">中電 142.2 仙 · 港燈 144.5 仙</strong>
+              <small id="avgRateSub" class="cell-sub num">邊際基本電價：中電 107.9 仙 · 港燈 115.1 仙</small>
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiCycleLabel">帳單口徑與年度差額</span>
-              <strong id="annualGapOut" class="num">港燈年省 HK$9.00</strong>
+              <strong id="annualGapOut" class="num">中電年省 HK$96.00</strong>
               <small id="annualGapSub" class="cell-sub num">中電按 700 度／雙月累進 · 港燈按 350 度／月累進</small>
             </div>
           </div>
@@ -960,10 +960,10 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
         </section>
 
         <section class="card actions-card">
-          <p class="statutory-bar" data-text="formulaRuleBar">BigInt 精確十分之一港仙 · 2026-01-01 兩電 7 段累進基本電價＋自訂每月燃料調整費</p>
+          <p class="statutory-bar" data-text="formulaRuleBar">BigInt 精確十分之一港仙 · 2027-01-01 兩電 7 段累進基本電價＋自訂每月燃料調整費</p>
           <div class="trace-meta">
             <span data-text="traceLabel">適用電價表：</span>
-            <code id="traceRuleVal" dir="ltr">hk-elec-2026-01-01 · 2026-12-30</code>
+            <code id="traceRuleVal" dir="ltr">hk-elec-2027-01-01 · 2027-01-01</code>
           </div>
 
           <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
@@ -1040,7 +1040,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
                 <label for="clpFuelInput" class="label" data-text="clpFuelLabel">中電燃料調整費（仙／度）</label>
                 <div class="stepper ck-ltr-field" dir="ltr">
                   <button id="clpFuelDown" type="button" aria-label="-1.0 cents/kWh">−1.0</button>
-                  <input size="1" id="clpFuelInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.0" data-max="200.0" value="48.5" dir="ltr">
+                  <input size="1" id="clpFuelInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.0" data-max="200.0" value="42.0" dir="ltr">
                   <button id="clpFuelUp" type="button" aria-label="+1.0 cents/kWh">+1.0</button>
                 </div>
               </div>
@@ -1049,12 +1049,12 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
                 <label for="hkeFuelInput" class="label" data-text="hkeFuelLabel">港燈燃料調整費（仙／度）</label>
                 <div class="stepper ck-ltr-field" dir="ltr">
                   <button id="hkeFuelDown" type="button" aria-label="-1.0 cents/kWh">−1.0</button>
-                  <input size="1" id="hkeFuelInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.0" data-max="200.0" value="52.3" dir="ltr">
+                  <input size="1" id="hkeFuelInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.0" data-max="200.0" value="47.3" dir="ltr">
                   <button id="hkeFuelUp" type="button" aria-label="+1.0 cents/kWh">+1.0</button>
                 </div>
               </div>
             </div>
-            <small class="field-hint" data-text="fuelHint">預設為 2026 年 12 月最新官方燃料費（中電 48.5 仙、港燈 52.3 仙；2026 年 1 月基準為 39.4／35.4 仙），可隨時自訂 0.0–200.0 仙／度。</small>
+            <small class="field-hint" data-text="fuelHint">預設為 2027 年 1 月官方燃料費（中電 42.0 仙、港燈 47.3 仙；2026 年 1 月基準為 39.4／35.4 仙），可隨時自訂 0.0–200.0 仙／度。</small>
           </div>
         </section>
       </div>
@@ -1078,7 +1078,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
     </button>
 
     <section class="help-section">
-      <h3 data-text="rulesHeading">2026 香港中電（CLP）與港燈（HKE）住宅電價表（2026-01-01 生效）</h3>
+      <h3 data-text="rulesHeading">2027 香港中電（CLP）與港燈（HKE）住宅電價表（2027-01-01 生效）</h3>
       <p data-text="rulesBody"></p>
     </section>
 
@@ -1099,7 +1099,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
       <div class="footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">更多 TaiOne 工具 ↗</a>
         <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=hk-electric-bill&amp;lang=zh-Hant" target="_blank" rel="noopener noreferrer" data-text="feedback">回報問題／建議／許願</a>
-        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+        <details dir="ltr" lang="en"><summary>© 2026–2027 TaiOne · MIT License</summary><pre>MIT License
 
 Copyright (c) 2026 TaiOne
 
@@ -1129,7 +1129,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" hidden data-text="undo">復原</button>
   </div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
@@ -1139,10 +1139,10 @@ const messages = {
   "zh-Hant": {
     "name": "繁體中文（香港）",
     "appTitle": "香港電費計算機（中電 CLP／港燈 HKE）",
-    "regionBadge": "HK · 2026 電價",
+    "regionBadge": "HK · 2027 電價",
     "langSwitchLabel": "EN",
     "langSwitchAria": "Switch interface language to English",
-    "lawReviewText": "香港兩電 2026 年度電價檢視期已屆，請於 clp.com.hk 及 hkelectric.com 核對最新基本電價與每月燃料調整費。",
+    "lawReviewText": "香港兩電 2027 年度電價檢視期已屆，請於 clp.com.hk 及 hkelectric.com 核對最新基本電價與每月燃料調整費。",
     "language": "語言",
     "auto": "自動偵測",
     "help": "說明與設定",
@@ -1163,7 +1163,7 @@ const messages = {
     "orphanLockConfirmBtn": "其他分頁已關閉 — 解鎖",
     "mirrorSyncWarn": "已儲存於 v2 格式（v1 相容同步受限）。",
     "errorRecovery": "發生未預期錯誤，請重設欄位或重新整理頁面。",
-    "dateNotApplicableHint": "評估日期超出本工具涵蓋的 2026 香港兩電住宅電價適用期間。",
+    "dateNotApplicableHint": "評估日期超出本工具涵蓋的 2026–2027 香港兩電住宅電價適用期間。",
     "heroLabel": "同等用電量：中電 CLP vs 港燈 HKE 住宅電費比較",
     "statusPaused": "請檢查輸入",
     "statusClpWins": "中電較平",
@@ -1201,7 +1201,7 @@ const messages = {
     "insightRebateActiveFmt": "中電雙月總用電 {biKwh} 度享每度 {rate} 節能回扣（共扣 {rebate}）。",
     "insightHkeSuperSaverFmt": "港燈單月用電 ≤100 度享「最惜節能優惠」95 折（減 {discount}）。",
     "insightRebateCliffFmt": "中電雙月用電超過 400 度不設節能回扣，兩電均按 7 段累進計算。",
-    "insightMinActiveFmt": "已觸發法定最低收費（中電 HK$40.00／雙月；港燈 HK$21.30／月）。",
+    "insightMinActiveFmt": "已觸發法定最低收費（中電 HK$40.00／雙月；港燈 HK$21.50／月）。",
     "presetLabel": "香港常見住宅用電情境（一鍵帶入）",
     "presetStudio": "單人套房（150度）",
     "presetFamily": "一般家庭（350度）",
@@ -1215,10 +1215,10 @@ const messages = {
     "cycleHintBiMonthlyFmt": "中電按雙月 {biKwh} 度直接計費；港燈按單月 {moKwh} 度計費後 × 2",
     "clpFuelLabel": "中電燃料調整費（仙／度）",
     "hkeFuelLabel": "港燈燃料調整費（仙／度）",
-    "fuelHint": "預設為 2026 年 12 月最新官方燃料費（中電 48.5 仙、港燈 52.3 仙；2026 年 1 月基準為 39.4／35.4 仙），可隨時自訂 0.0–200.0 仙／度。",
+    "fuelHint": "預設為 2027 年 1 月官方燃料費（中電 42.0 仙、港燈 47.3 仙；2026 年 1 月基準為 39.4／35.4 仙），可隨時自訂 0.0–200.0 仙／度。",
     "invalidIntFmt": "請輸入 {min} 至 {max} 的整數度數（勿含小數或逗號）。",
     "invalidFuelFmt": "請輸入 {min} 至 {max} 仙／度的有效燃料費（最多 1 位小數，勿含逗號）。",
-    "formulaRuleBar": "BigInt 精確十分之一港仙 · 2026-01-01 兩電 7 段累進基本電價＋自訂每月燃料調整費",
+    "formulaRuleBar": "BigInt 精確十分之一港仙 · 2027-01-01 兩電 7 段累進基本電價＋自訂每月燃料調整費",
     "traceLabel": "適用電價表：",
     "shareIncludeScenarioLabel": "分享時一併附上我的用電度數與 # 連結",
     "shareResultBtn": "分享",
@@ -1229,15 +1229,15 @@ const messages = {
     "printBtn": "列印",
     "printAria": "列印 A4 電費比較表",
     "reset": "重設",
-    "resetDone": "已重設為預設情境（一般家庭 350 度／月 · 2026 年 12 月燃料費）。",
+    "resetDone": "已重設為預設情境（一般家庭 350 度／月 · 2027 年 1 月燃料費）。",
     "shareSuccess": "摘要已準備分享。",
     "copied": "香港電費比較摘要已複製。",
     "copiedSuccess": "香港電費比較摘要與情境連結已複製。",
     "copyFallback": "無法自動複製，請手動複製下方文字。",
     "copyManualHint": "請選取並複製電費比較結果：",
-    "sharePublicText": "香港 2026 電費計算機（中電 CLP 雙月 7 段累進 vs 港燈 HKE 單月 7 段累進＋自訂每月燃料調整費）— 100% 離線精算。",
-    "summaryTemplate": "香港 2026 電費比較（{moKwh} 度／月，雙月 {biKwh} 度）：{verdict}｜中電 CLP {clpBill}（均價 {clpAvg}，燃料 {clpFuel}）｜港燈 HKE {hkeBill}（均價 {hkeAvg}，燃料 {hkeFuel}）。",
-    "disclaimerShort": "僅供本機試算參考，非中華電力（CLP）或香港電燈（HK Electric）官方帳單報價。依 2026 年 1 月 1 日生效之住宅 7 段累進基本電價、中電節能回扣、港燈「最惜節能優惠」（≤100 度 95 折）及最低收費計算；假設標準 60 日雙月週期與固定每月燃料費，不含期間限定特別燃料回扣（如 2026 年 8–10 月 8 仙補貼）、長者／弱勢優惠電價、政府電費補貼計劃及電動車專用電價。",
+    "sharePublicText": "香港 2027 電費計算機（中電 CLP 雙月 7 段累進 vs 港燈 HKE 單月 7 段累進＋自訂每月燃料調整費）— 100% 離線精算。",
+    "summaryTemplate": "香港 2027 電費比較（{moKwh} 度／月，雙月 {biKwh} 度）：{verdict}｜中電 CLP {clpBill}（均價 {clpAvg}，燃料 {clpFuel}）｜港燈 HKE {hkeBill}（均價 {hkeAvg}，燃料 {hkeFuel}）。",
+    "disclaimerShort": "僅供本機試算參考，非中華電力（CLP）或香港電燈（HK Electric）官方帳單報價。依 2027 年 1 月 1 日生效之住宅 7 段累進基本電價、中電節能回扣、港燈「最惜節能優惠」（≤100 度 95 折）及最低收費（中電 HK$40.00／雙月、港燈 HK$21.50／月）計算；假設標準 60 日雙月週期與固定每月燃料費，不含期間限定特別燃料回扣、長者／弱勢優惠電價、政府電費補貼結餘及電動車專用電價。",
     "csvColItem": "項目",
     "csvColValue": "數值",
     "csvColUnit": "單位",
@@ -1262,10 +1262,10 @@ const messages = {
     "csvHkeBiEq": "港燈每兩個月等值電費",
     "csvHkeAvgRate": "港燈實付每度平均電價",
     "csvDiff": "兩電差額（港燈減中電，正值中電較平）",
-    "rulesHeading": "2026 香港中電（CLP）與港燈（HKE）住宅電價表（2026-01-01 生效）",
-    "rulesBody": "中華電力（服務九龍、新界及大嶼山，雙月 60 日抄表 7 段累進）：首 400 度 94.5 仙、次 600 度 107.9 仙、次 800 度 123.7 仙、次 800 度 154.5 仙、次 800 度 177.4 仙、次 800 度 187.8 仙、4,200 度以上 189.0 仙；雙月總用電 ≤400 度另設節能回扣（1–200 度 17.2 仙、201–300 度 16.2 仙、301–400 度 15.2 仙）；每張雙月帳單最低收費 HK$40.00。香港電燈（服務香港島及南丫島，單月抄表 7 段累進）：首 150 度 86.3 仙、次 150 度 100.2 仙、次 200 度 114.1 仙、次 200 度 137.7 仙、次 300 度 151.6 仙、次 500 度 165.5 仙、1,500 度以上 179.4 仙；單月總用電 ≤100 度享「最惜節能優惠」95 折（基本電價加燃料費後扣減 5%，仍受 HK$21.30 最低收費限制）。兩電每月按實際燃料成本浮動調整燃料調整費（請於 clp.com.hk 及 hkelectric.com 查閱當月最新數字）。",
+    "rulesHeading": "2027 香港中電（CLP）與港燈（HKE）住宅電價表（2027-01-01 生效）",
+    "rulesBody": "中華電力（服務九龍、新界及大嶼山，2027 年基本電價凍結，雙月 60 日抄表 7 段累進）：首 400 度 94.5 仙、次 600 度 107.9 仙、次 800 度 123.7 仙、次 800 度 154.5 仙、次 800 度 177.4 仙、次 800 度 187.8 仙、4,200 度以上 189.0 仙；雙月總用電 ≤400 度另設節能回扣（1–200 度 17.2 仙、201–300 度 16.2 仙、301–400 度 15.2 仙）；每張雙月帳單最低收費 HK$40.00。香港電燈（服務香港島及南丫島，2027 年 7 段基本電價劃一加 1.0 仙，單月抄表）：首 150 度 87.3 仙、次 150 度 101.2 仙、次 200 度 115.1 仙、次 200 度 138.7 仙、次 300 度 152.6 仙、次 500 度 166.5 仙、1,500 度以上 180.4 仙；單月總用電 ≤100 度享「最惜節能優惠」95 折（基本電價加燃料費後扣減 5%，仍受 HK$21.50 最低收費限制）。兩電每月按實際燃料成本浮動調整燃料調整費（2027 年 1 月官方：中電 42.0 仙、港燈 47.3 仙；請於 clp.com.hk 及 hkelectric.com 查閱當月最新數字）。",
     "scopeHeading": "計費週期差異、計算假設與排除項目",
-    "scopeBody": "中電住宅帳單為雙月（標準 60 日）結算，港燈為單月結算；本工具以精確雙月總額比較兩電平貴及年差額，避免月費折半四捨五入造成假平手。計算假設中電為標準 60 日抄表週期（若實際週期超出 55–65 日，各級距及回扣將按日數比例調整）且期內燃料調整費維持單一費率。本工具不包含期間限定特別燃料回扣（如 2026 年 8–10 月 8.0 仙／度減免）、長者／傷殘／單親／失業優惠電價、香港特區政府電費補貼計劃、電動車充電電價及工商業用電。",
+    "scopeBody": "中電住宅帳單為雙月（標準 60 日）結算，港燈為單月結算；本工具以精確雙月總額比較兩電平貴及年差額，避免月費折半四捨五入造成假平手。計算假設中電為標準 60 日抄表週期（若實際週期超出 55–65 日，各級距及回扣將按日數比例調整）且期內燃料調整費維持單一費率（跨月帳單可自行輸入加權平均燃料費）。本工具不包含期間限定特別燃料回扣、長者／傷殘／單親／失業優惠電價、香港特區政府電費補貼結餘（每月 HK$50 舒緩已於 2025 年 12 月完結，未用結餘可用至 2028 年底）、電動車充電電價及工商業用電。",
     "disclaimerHeading": "免責聲明與本機私隱",
     "disclaimerBody": "本工具為純本機參考試算，與中華電力有限公司（CLP Power）或香港電燈有限公司（HK Electric）無任何關聯。所有運算皆於您的裝置離線完成；除非您主動勾選分享開關，否則您的用電度數絕不會寫入分享連結。",
     "pastTitle": "版本紀錄",
@@ -1298,10 +1298,10 @@ const messages = {
   "en": {
     "name": "English",
     "appTitle": "HK Electricity Bill (CLP & HK Electric)",
-    "regionBadge": "HK · 2026 Tariff",
+    "regionBadge": "HK · 2027 Tariff",
     "langSwitchLabel": "繁中",
     "langSwitchAria": "切換介面語言至繁體中文",
-    "lawReviewText": "Annual 2026 HK electricity tariff review checkpoint reached. Verify latest Basic Tariff & monthly Fuel Cost Adjustment at clp.com.hk and hkelectric.com.",
+    "lawReviewText": "Annual 2027 HK electricity tariff review checkpoint reached. Verify latest Basic Tariff & monthly Fuel Cost Adjustment at clp.com.hk and hkelectric.com.",
     "language": "Language",
     "auto": "Automatic",
     "help": "Help & Settings",
@@ -1322,7 +1322,7 @@ const messages = {
     "orphanLockConfirmBtn": "Other tabs closed — unlock",
     "mirrorSyncWarn": "Saved in v2 (v1 compatibility mirror sync limited).",
     "errorRecovery": "Unexpected error. Reset inputs or reload the page.",
-    "dateNotApplicableHint": "The evaluation date is outside the covered 2026 Hong Kong residential electricity tariff period.",
+    "dateNotApplicableHint": "The evaluation date is outside the covered 2026–2027 Hong Kong residential electricity tariff period.",
     "heroLabel": "Equal-Usage Comparison: CLP Power vs HK Electric",
     "statusPaused": "Check input",
     "statusClpWins": "CLP Cheaper",
@@ -1360,7 +1360,7 @@ const messages = {
     "insightRebateActiveFmt": "CLP Energy Saving Rebate of {rate} applies to {biKwh} kWh/2 mo (−{rebate}).",
     "insightHkeSuperSaverFmt": "HK Electric 5% Super Saver Discount applies for <=100 kWh/mo (−{discount}).",
     "insightRebateCliffFmt": "Above 400 kWh/2 mo, CLP Energy Saving Rebate drops to zero; both utilities use 7-block progressive tiers.",
-    "insightMinActiveFmt": "Statutory minimum charge applies (CLP HK$40.00/2 mo; HKE HK$21.30/mo).",
+    "insightMinActiveFmt": "Statutory minimum charge applies (CLP HK$40.00/2 mo; HKE HK$21.50/mo).",
     "presetLabel": "Quick Hong Kong Residential Scenarios",
     "presetStudio": "Small Studio (150)",
     "presetFamily": "Typical Family (350)",
@@ -1374,10 +1374,10 @@ const messages = {
     "cycleHintBiMonthlyFmt": "CLP billed directly on {biKwh} kWh/2 mo; HKE billed on {moKwh} kWh/mo × 2",
     "clpFuelLabel": "CLP Fuel Adjustment (¢/kWh)",
     "hkeFuelLabel": "HKE Fuel Clause Charge (¢/kWh)",
-    "fuelHint": "Defaults to Dec 2026 verified official fuel rates (CLP 48.5¢, HKE 52.3¢; Jan 2026 baseline 39.4¢ / 35.4¢). Editable 0.0–200.0¢/kWh.",
+    "fuelHint": "Defaults to Jan 2027 verified official fuel rates (CLP 42.0¢, HKE 47.3¢; Jan 2026 baseline 39.4¢ / 35.4¢). Editable 0.0–200.0¢/kWh.",
     "invalidIntFmt": "Enter a whole number from {min} to {max} kWh (no decimals or commas).",
     "invalidFuelFmt": "Enter a valid fuel rate from {min} to {max} ¢/kWh (up to 1 decimal, no commas).",
-    "formulaRuleBar": "Exact BigInt tenth-cents · 2026-01-01 7-block progressive Basic Tariff + editable monthly Fuel Charge",
+    "formulaRuleBar": "Exact BigInt tenth-cents · 2027-01-01 7-block progressive Basic Tariff + editable monthly Fuel Charge",
     "traceLabel": "Active tariff:",
     "shareIncludeScenarioLabel": "Include my kWh usage & # link when sharing",
     "shareResultBtn": "Share",
@@ -1388,15 +1388,15 @@ const messages = {
     "printBtn": "Print",
     "printAria": "Print A4 comparison sheet",
     "reset": "Reset",
-    "resetDone": "Reset to default (Typical Family 350 kWh/mo · Dec 2026 fuel rates).",
+    "resetDone": "Reset to default (Typical Family 350 kWh/mo · Jan 2027 fuel rates).",
     "shareSuccess": "Summary ready to share.",
     "copied": "HK electricity comparison copied.",
     "copiedSuccess": "HK electricity comparison & scenario link copied.",
     "copyFallback": "Automatic copy unavailable — copy the selected text below.",
     "copyManualHint": "Select and copy the HK electricity comparison:",
-    "sharePublicText": "Hong Kong 2026 Electricity Bill Calculator (CLP Power bi-monthly 7-block vs HK Electric monthly 7-block + editable Fuel Cost Adjustment) — 100% offline.",
-    "summaryTemplate": "HK 2026 Electricity Bill ({moKwh} kWh/mo, {biKwh} kWh/2 mo): {verdict} | CLP {clpBill} (avg {clpAvg}, fuel {clpFuel}) | HKE {hkeBill} (avg {hkeAvg}, fuel {hkeFuel}).",
-    "disclaimerShort": "Local informational estimate only — not an official CLP Power or HK Electric bill. Based on 2026-01-01 residential 7-block progressive Basic Tariffs, CLP Energy Saving Rebate, HKE 5% Super Saver Discount (<=100 kWh/mo), and statutory minimum charges. Assumes a standard 60-day CLP billing cycle and uniform monthly fuel rate; excludes time-limited Special Fuel Rebates (e.g., Aug–Oct 2026 8.0¢/kWh), Concessionary Tariffs, HKSAR Government Electricity Charges Subsidy, and EV tariffs.",
+    "sharePublicText": "Hong Kong 2027 Electricity Bill Calculator (CLP Power bi-monthly 7-block vs HK Electric monthly 7-block + editable Fuel Cost Adjustment) — 100% offline.",
+    "summaryTemplate": "HK 2027 Electricity Bill ({moKwh} kWh/mo, {biKwh} kWh/2 mo): {verdict} | CLP {clpBill} (avg {clpAvg}, fuel {clpFuel}) | HKE {hkeBill} (avg {hkeAvg}, fuel {hkeFuel}).",
+    "disclaimerShort": "Local informational estimate only — not an official CLP Power or HK Electric bill. Based on 2027-01-01 residential 7-block progressive Basic Tariffs, CLP Energy Saving Rebate, HKE 5% Super Saver Discount (<=100 kWh/mo), and statutory minimum charges (CLP HK$40.00/2 mo, HKE HK$21.50/mo). Assumes a standard 60-day CLP billing cycle and uniform monthly fuel rate; excludes time-limited Special Fuel Rebates, Concessionary Tariffs, HKSAR Government Electricity Charges Subsidy balances, and EV tariffs.",
     "csvColItem": "Line Item",
     "csvColValue": "Value",
     "csvColUnit": "Unit",
@@ -1421,10 +1421,10 @@ const messages = {
     "csvHkeBiEq": "HKE Bi-Monthly-Equivalent Bill",
     "csvHkeAvgRate": "HKE Effective Average Rate",
     "csvDiff": "Difference (HKE minus CLP; + CLP cheaper)",
-    "rulesHeading": "Official 2026 CLP Power & HK Electric Residential Tariffs (Effective 2026-01-01)",
-    "rulesBody": "CLP Power (Kowloon, New Territories & Lantau — standard 60-day bi-monthly 7 progressive blocks): 0–400 kWh 94.5¢, 401–1,000 kWh 107.9¢, 1,001–1,800 kWh 123.7¢, 1,801–2,600 kWh 154.5¢, 2,601–3,400 kWh 177.4¢, 3,401–4,200 kWh 187.8¢, >4,200 kWh 189.0¢/kWh; Energy Saving Rebate for bi-monthly usage <= 400 kWh (1–200: 17.2¢, 201–300: 16.2¢, 301–400: 15.2¢/kWh on total usage); Minimum Charge HK$40.00/bi-monthly bill. HK Electric (Hong Kong Island & Lamma — monthly 7 progressive blocks): 0–150 kWh 86.3¢, 151–300 kWh 100.2¢, 301–500 kWh 114.1¢, 501–700 kWh 137.7¢, 701–1,000 kWh 151.6¢, 1,001–1,500 kWh 165.5¢, >1,500 kWh 179.4¢/kWh; 5% Super Saver Discount on (Basic + Fuel) for monthly usage <= 100 kWh (subject to HK$21.30/month Minimum Charge). Monthly fuel charges fluctuate; verify latest rates at clp.com.hk and hkelectric.com.",
+    "rulesHeading": "Official 2027 CLP Power & HK Electric Residential Tariffs (Effective 2027-01-01)",
+    "rulesBody": "CLP Power (Kowloon, New Territories & Lantau — 2027 Basic Tariff frozen; standard 60-day bi-monthly 7 progressive blocks): 0–400 kWh 94.5¢, 401–1,000 kWh 107.9¢, 1,001–1,800 kWh 123.7¢, 1,801–2,600 kWh 154.5¢, 2,601–3,400 kWh 177.4¢, 3,401–4,200 kWh 187.8¢, >4,200 kWh 189.0¢/kWh; Energy Saving Rebate for bi-monthly usage <= 400 kWh (1–200: 17.2¢, 201–300: 16.2¢, 301–400: 15.2¢/kWh on total usage); Minimum Charge HK$40.00/bi-monthly bill. HK Electric (Hong Kong Island & Lamma — 2027 all 7 monthly progressive blocks +1.0¢/kWh): 0–150 kWh 87.3¢, 151–300 kWh 101.2¢, 301–500 kWh 115.1¢, 501–700 kWh 138.7¢, 701–1,000 kWh 152.6¢, 1,001–1,500 kWh 166.5¢, >1,500 kWh 180.4¢/kWh; 5% Super Saver Discount on (Basic + Fuel) for monthly usage <= 100 kWh (subject to HK$21.50/month Minimum Charge). Monthly fuel charges fluctuate (Jan 2027 official: CLP 42.0¢, HKE 47.3¢); verify latest rates at clp.com.hk and hkelectric.com.",
     "scopeHeading": "Billing Cycle, Assumptions & Exclusions",
-    "scopeBody": "CLP Power bills residential accounts bi-monthly (standard 60-day cycle), while HK Electric bills monthly. Winner/tie status and annual savings are determined from exact bi-monthly totals (CLP bi-monthly vs HKE monthly × 2) to eliminate false monthly rounding ties. Calculations assume a standard 60-day CLP billing period (periods outside 55–65 days pro-rate blocks and rebates) and a uniform monthly fuel rate across the period. Excludes time-limited Special Fuel Rebates (e.g., Aug–Oct 2026 8.0¢/kWh), Concessionary Tariffs, HKSAR Government Electricity Charges Subsidy, EV tariffs, and commercial accounts.",
+    "scopeBody": "CLP Power bills residential accounts bi-monthly (standard 60-day cycle), while HK Electric bills monthly. Winner/tie status and annual savings are determined from exact bi-monthly totals (CLP bi-monthly vs HKE monthly × 2) to eliminate false monthly rounding ties. Calculations assume a standard 60-day CLP billing period (periods outside 55–65 days pro-rate blocks and rebates) and a uniform monthly fuel rate across the period (for cross-month bills, enter a blended rate). Excludes time-limited Special Fuel Rebates, Concessionary Tariffs, account-specific HKSAR Government Electricity Charges Subsidy balances (monthly HK$50 relief ended Dec 2025; unused balances valid through Dec 2028), EV tariffs, and commercial accounts.",
     "disclaimerHeading": "Legal Disclaimer & Local Privacy",
     "disclaimerBody": "For local informational estimation only — not affiliated with CLP Power Hong Kong or The Hongkong Electric Co., Ltd. Always verify current tariffs at clp.com.hk and hkelectric.com. All calculations run 100% offline on your device; your electricity usage is never included in shared links unless you explicitly opt in.",
     "pastTitle": "Version history",
@@ -7398,22 +7398,22 @@ function mountCalculatorWorkbench(config) {
   "LAW_META": {
     "region": "HK",
     "jurisdiction": "HK",
-    "taxYear": 2026,
-    "effectiveFrom": "2026-01-01",
-    "effectiveTo": "2026-12-31",
-    "reviewDue": "2027-01-01",
+    "taxYear": 2027,
+    "effectiveFrom": "2027-01-01",
+    "effectiveTo": "2027-12-31",
+    "reviewDue": "2028-01-01",
     "authority": "CLP Power Hong Kong (中華電力) & HK Electric (香港電燈)",
     "officialUrl": "https://www.clp.com.hk/en/customer-service/tariff/residential-customers",
-    "checkedAt": "2026-12-30",
+    "checkedAt": "2027-01-01",
     "timeZone": "Asia/Hong_Kong",
     "sources": [
-      "CLP Power Hong Kong — 2026 Residential Tariff (effective 2026-01-01, https://www.clp.com.hk/en/customer-service/tariff/residential-customers): Bi-monthly (standard 60-day) 7-block progressive Basic Tariff: 0–400 kWh 94.5¢, 401–1,000 kWh 107.9¢, 1,001–1,800 kWh 123.7¢, 1,801–2,600 kWh 154.5¢, 2,601–3,400 kWh 177.4¢, 3,401–4,200 kWh 187.8¢, >4,200 kWh 189.0¢/kWh; Energy Saving Rebate for bi-monthly usage <= 400 kWh (1–200 kWh: 17.2¢, 201–300 kWh: 16.2¢, 301–400 kWh: 15.2¢/kWh on total usage); Minimum Charge HK$40.00 per bi-monthly bill.",
-      "CLP Power Hong Kong — 2026 Fuel Cost Adjustment (https://www.clp.com.hk/en/customer-service/tariff/fuel-cost-adjustment): Adjusted monthly; Jan–Feb 2026 baseline 39.4¢/kWh, Dec 2026 verified rate 48.5¢/kWh (user-editable 0.0–200.0¢/kWh).",
-      "HK Electric — 2026 Residential Tariff (effective 2026-01-01, https://www.hkelectric.com/en/customer-services/billing-payment-electricity-tariffs/residential-tariff): Monthly (1-month) 7-block progressive Basic Tariff: 0–150 kWh 86.3¢, 151–300 kWh 100.2¢, 301–500 kWh 114.1¢, 501–700 kWh 137.7¢, 701–1,000 kWh 151.6¢, 1,001–1,500 kWh 165.5¢, >1,500 kWh 179.4¢/kWh; Super Saver Discount (最惜節能優惠) 5% off (Basic + Fuel) when monthly usage <= 100 kWh; Minimum Charge HK$21.30 per monthly bill.",
-      "HK Electric — 2026 Fuel Clause Charge (https://www.hkelectric.com/en/customer-services/billing-payment-electricity-tariffs/fuel-clause-charge): Adjusted monthly; Jan–Feb 2026 baseline 35.4¢/kWh, Dec 2026 verified rate 52.3¢/kWh (user-editable 0.0–200.0¢/kWh)."
+      "CLP Power Hong Kong — 2027 Residential Tariff (effective 2027-01-01, https://www.clp.com.hk/en/customer-service/tariff/residential-customers): Average Basic Tariff frozen at 101.2¢/kWh; bi-monthly (standard 60-day) 7-block progressive Basic Tariff unchanged from 2026: 0–400 kWh 94.5¢, 401–1,000 kWh 107.9¢, 1,001–1,800 kWh 123.7¢, 1,801–2,600 kWh 154.5¢, 2,601–3,400 kWh 177.4¢, 3,401–4,200 kWh 187.8¢, >4,200 kWh 189.0¢/kWh; Energy Saving Rebate for bi-monthly usage <= 400 kWh (1–200 kWh: 17.2¢, 201–300 kWh: 16.2¢, 301–400 kWh: 15.2¢/kWh on total usage); Minimum Charge HK$40.00 per bi-monthly bill.",
+      "CLP Power Hong Kong — 2027 Fuel Cost Adjustment (https://www.clp.com.hk/en/customer-service/tariff/fuel-cost-adjustment): Adjusted monthly; Jan 2027 official rate 42.0¢/kWh (Average Net Tariff 143.2¢/kWh; Jan 2026 baseline 39.4¢/kWh; user-editable 0.0–200.0¢/kWh).",
+      "HK Electric — 2027 Residential Tariff (effective 2027-01-01, https://www.hkelectric.com/en/customer-services/billing-payment-electricity-tariffs/residential-tariff): Monthly (1-month) 7-block progressive Basic Tariff (+1.0¢/kWh across all 7 blocks vs 2026): 0–150 kWh 87.3¢, 151–300 kWh 101.2¢, 301–500 kWh 115.1¢, 501–700 kWh 138.7¢, 701–1,000 kWh 152.6¢, 1,001–1,500 kWh 166.5¢, >1,500 kWh 180.4¢/kWh; Super Saver Discount (最惜節能優惠) 5% off (Basic + Fuel) when monthly usage <= 100 kWh; Minimum Charge HK$21.50 per monthly bill (2026 historical: 86.3–179.4¢/kWh, HK$21.30 min).",
+      "HK Electric — 2027 Fuel Clause Charge (https://www.hkelectric.com/en/customer-services/billing-payment-electricity-tariffs/fuel-clause-charge): Adjusted monthly; Jan 2027 official rate 47.3¢/kWh (Average Net Tariff 176.2¢/kWh; Jan 2026 baseline 35.4¢/kWh; user-editable 0.0–200.0¢/kWh)."
     ],
     "exclusions": [
-      "Models standard 2026 Hong Kong residential progressive tariffs for CLP Power (standard 60-day bi-monthly cycle + Energy Saving Rebate) and HK Electric (monthly cycle + 5% Super Saver Discount for <= 100 kWh) plus statutory minimum charges. Excludes non-standard CLP billing periods outside 55–65 days (where blocks/rebates pro-rate), time-limited Special Fuel Rebates / Electricity Subsidies (e.g., Aug–Oct 2026 8.0¢/kWh relief), Concessionary Tariffs for the Elderly/Disabled/Single-Parent/Unemployed, HKSAR Government Electricity Charges Subsidy Scheme, EV charging tariffs, and commercial tariffs."
+      "Models standard 2027 (and historical 2026) Hong Kong residential progressive tariffs for CLP Power (standard 60-day bi-monthly cycle + Energy Saving Rebate) and HK Electric (monthly cycle + 5% Super Saver Discount for <= 100 kWh) plus statutory minimum charges. Excludes non-standard CLP billing periods outside 55–65 days (where blocks/rebates pro-rate), time-limited Special Fuel Rebates, Concessionary Tariffs for the Elderly/Disabled/Single-Parent/Unemployed, HKSAR Government Electricity Charges Subsidy balances (monthly HK$50 relief ended Dec 2025), EV charging tariffs, and commercial tariffs."
     ],
     "assumptions": [
       "All tariff rates and intermediate energy/fuel/rebate/discount amounts are computed in exact BigInt tenth-cents (1 HKD = 100 cents = 1,000 tenth-cents) and rounded HALF_UP to exact Hong Kong cents (HK$0.01) at bill total. Assumes a standard 60-day CLP bi-monthly billing cycle and a uniform monthly fuel rate across the period. Winner/tie determination and annual savings are always derived from exact bi-monthly totals (clpBiMonthlyCents vs hkeMonthlyCents × 2) to eliminate false monthly rounding ties."
@@ -7425,6 +7425,12 @@ function mountCalculatorWorkbench(config) {
       "from": "2026-01-01",
       "toExclusive": "2027-01-01",
       "paramsRef": "hk2026"
+    },
+    {
+      "id": "hk-elec-2027-01-01",
+      "from": "2027-01-01",
+      "toExclusive": "2028-01-01",
+      "paramsRef": "hk2027"
     }
   ],
   "format": {
@@ -7463,7 +7469,7 @@ function mountCalculatorWorkbench(config) {
       "scale": 1,
       "min": "0",
       "max": "2000",
-      "default": "48.5",
+      "default": "42.0",
       "allowGrouping": false,
       "privacy": "public",
       "required": true
@@ -7474,7 +7480,7 @@ function mountCalculatorWorkbench(config) {
       "scale": 1,
       "min": "0",
       "max": "2000",
-      "default": "52.3",
+      "default": "47.3",
       "allowGrouping": false,
       "privacy": "public",
       "required": true
@@ -7487,8 +7493,8 @@ function mountCalculatorWorkbench(config) {
       "values": {
         "billingView": "monthly",
         "monthlyKwh": "150",
-        "clpFuelTenths": "48.5",
-        "hkeFuelTenths": "52.3"
+        "clpFuelTenths": "42.0",
+        "hkeFuelTenths": "47.3"
       }
     },
     {
@@ -7497,8 +7503,8 @@ function mountCalculatorWorkbench(config) {
       "values": {
         "billingView": "monthly",
         "monthlyKwh": "350",
-        "clpFuelTenths": "48.5",
-        "hkeFuelTenths": "52.3"
+        "clpFuelTenths": "42.0",
+        "hkeFuelTenths": "47.3"
       }
     },
     {
@@ -7507,8 +7513,8 @@ function mountCalculatorWorkbench(config) {
       "values": {
         "billingView": "monthly",
         "monthlyKwh": "700",
-        "clpFuelTenths": "48.5",
-        "hkeFuelTenths": "52.3"
+        "clpFuelTenths": "42.0",
+        "hkeFuelTenths": "47.3"
       }
     },
     {
@@ -7517,8 +7523,8 @@ function mountCalculatorWorkbench(config) {
       "values": {
         "billingView": "monthly",
         "monthlyKwh": "1200",
-        "clpFuelTenths": "48.5",
-        "hkeFuelTenths": "52.3"
+        "clpFuelTenths": "42.0",
+        "hkeFuelTenths": "47.3"
       }
     }
   ],
@@ -7698,6 +7704,184 @@ function mountCalculatorWorkbench(config) {
           "min": "1501",
           "max": null,
           "rateTenths": "1794"
+        }
+      ]
+    },
+    "hk2027": {
+      "maxMonthlyKwh": "10000",
+      "maxFuelTenths": "2000",
+      "clpMinChargeTenths": "40000",
+      "hkeMinChargeMilliCents": "2150000",
+      "hkeSuperSaverMaxKwh": "100",
+      "hkeSuperSaverPayPct": "95",
+      "hkeSuperSaverDiscountPct": "5",
+      "billingViews": {
+        "monthly": {
+          "months": "1"
+        },
+        "bimonthly": {
+          "months": "2"
+        }
+      },
+      "clpBlocks": [
+        {
+          "upTo": "400",
+          "rateNum": "945"
+        },
+        {
+          "upTo": "1000",
+          "rateNum": "1079"
+        },
+        {
+          "upTo": "1800",
+          "rateNum": "1237"
+        },
+        {
+          "upTo": "2600",
+          "rateNum": "1545"
+        },
+        {
+          "upTo": "3400",
+          "rateNum": "1774"
+        },
+        {
+          "upTo": "4200",
+          "rateNum": "1878"
+        },
+        {
+          "upTo": null,
+          "rateNum": "1890"
+        }
+      ],
+      "clpRebateRanges": [
+        {
+          "min": "0",
+          "max": "0",
+          "rebateTenths": "0"
+        },
+        {
+          "min": "1",
+          "max": "200",
+          "rebateTenths": "172"
+        },
+        {
+          "min": "201",
+          "max": "300",
+          "rebateTenths": "162"
+        },
+        {
+          "min": "301",
+          "max": "400",
+          "rebateTenths": "152"
+        },
+        {
+          "min": "401",
+          "max": null,
+          "rebateTenths": "0"
+        }
+      ],
+      "clpMarginalRanges": [
+        {
+          "min": "0",
+          "max": "400",
+          "rateTenths": "945"
+        },
+        {
+          "min": "401",
+          "max": "1000",
+          "rateTenths": "1079"
+        },
+        {
+          "min": "1001",
+          "max": "1800",
+          "rateTenths": "1237"
+        },
+        {
+          "min": "1801",
+          "max": "2600",
+          "rateTenths": "1545"
+        },
+        {
+          "min": "2601",
+          "max": "3400",
+          "rateTenths": "1774"
+        },
+        {
+          "min": "3401",
+          "max": "4200",
+          "rateTenths": "1878"
+        },
+        {
+          "min": "4201",
+          "max": null,
+          "rateTenths": "1890"
+        }
+      ],
+      "hkeBlocks": [
+        {
+          "upTo": "150",
+          "rateNum": "873"
+        },
+        {
+          "upTo": "300",
+          "rateNum": "1012"
+        },
+        {
+          "upTo": "500",
+          "rateNum": "1151"
+        },
+        {
+          "upTo": "700",
+          "rateNum": "1387"
+        },
+        {
+          "upTo": "1000",
+          "rateNum": "1526"
+        },
+        {
+          "upTo": "1500",
+          "rateNum": "1665"
+        },
+        {
+          "upTo": null,
+          "rateNum": "1804"
+        }
+      ],
+      "hkeMarginalRanges": [
+        {
+          "min": "0",
+          "max": "150",
+          "rateTenths": "873"
+        },
+        {
+          "min": "151",
+          "max": "300",
+          "rateTenths": "1012"
+        },
+        {
+          "min": "301",
+          "max": "500",
+          "rateTenths": "1151"
+        },
+        {
+          "min": "501",
+          "max": "700",
+          "rateTenths": "1387"
+        },
+        {
+          "min": "701",
+          "max": "1000",
+          "rateTenths": "1526"
+        },
+        {
+          "min": "1001",
+          "max": "1500",
+          "rateTenths": "1665"
+        },
+        {
+          "min": "1501",
+          "max": null,
+          "rateTenths": "1804"
         }
       ]
     }
@@ -8506,7 +8690,9 @@ function mountCalculatorWorkbench(config) {
       "HK-ELEC-16-MAX-BOUNDARY-10000KWH",
       "HK-ELEC-17-NO-FALSE-TIE-101KWH",
       "HK-ELEC-18-SUPERSAVER-SINGLE-ROUND-38KWH",
-      "HK-ELEC-19-SUPERSAVER-SINGLE-ROUND-17KWH"
+      "HK-ELEC-19-SUPERSAVER-SINGLE-ROUND-17KWH",
+      "HK-ELEC-20-HIST-2026-FAMILY-350",
+      "HK-ELEC-21-HIST-2026-ZERO-MIN-2130"
     ]
   },
   "acceptance": {
@@ -8529,7 +8715,7 @@ function mountCalculatorWorkbench(config) {
 <script>
 'use strict';
 
-// Single-source-of-truth adapter delegating all Hong Kong 2026 CLP Power (bi-monthly 7-block + Energy Saving Rebate)
+// Single-source-of-truth adapter delegating all Hong Kong 2027 (and historical 2026) CLP Power (bi-monthly 7-block + Energy Saving Rebate)
 // and HK Electric (monthly 7-block) residential electricity bill calculations to calculator-kit + descriptor.
 const HkElectricCalc = (() => {
 const isNodeCjs = typeof module !== 'undefined' && typeof require === 'function';
@@ -8545,8 +8731,8 @@ if (!CK || !DESCRIPTOR) {
 }
 
 const kitEngine = CK.createCalculatorEngine(DESCRIPTOR);
-const HK_PARAMS = DESCRIPTOR.params.hk2026;
-const ACTIVE_RULESET = DESCRIPTOR.ruleSets[0];
+const HK_PARAMS = DESCRIPTOR.params.hk2027;
+const ACTIVE_RULESET = DESCRIPTOR.ruleSets.find(rs => rs.id === 'hk-elec-2027-01-01') || DESCRIPTOR.ruleSets[DESCRIPTOR.ruleSets.length - 1];
 
 // Annual statutory checkpoint, not a hard lockout (R130/R196).
 const LAW_META = Object.freeze({
@@ -8583,9 +8769,9 @@ const QUICK_KWH = Object.freeze([150, 275, 350, 700, 1200]);
 const MAX_MONTHLY_KWH = Number(HK_PARAMS.maxMonthlyKwh);
 const MAX_FUEL_TENTHS = Number(HK_PARAMS.maxFuelTenths);
 
-// Latest verified Dec 2026 official monthly Fuel Cost Adjustment / Fuel Clause Charge (in tenth-cents/kWh).
-const DEFAULT_CLP_FUEL_TENTHS = 485; // 48.5 ¢/kWh (Jan 2026 baseline: 39.4 ¢/kWh)
-const DEFAULT_HKE_FUEL_TENTHS = 523; // 52.3 ¢/kWh (Jan 2026 baseline: 35.4 ¢/kWh)
+// Latest verified Jan 2027 official monthly Fuel Cost Adjustment / Fuel Clause Charge (in tenth-cents/kWh).
+const DEFAULT_CLP_FUEL_TENTHS = 420; // 42.0 ¢/kWh (Jan 2027 official; Jan 2026 baseline: 39.4 ¢/kWh)
+const DEFAULT_HKE_FUEL_TENTHS = 473; // 47.3 ¢/kWh (Jan 2027 official; Jan 2026 baseline: 35.4 ¢/kWh)
 
 const DEFAULT_STATE = Object.freeze({
   billingView: 'monthly',
@@ -9452,7 +9638,7 @@ if (typeof document !== 'undefined') {
       const viewLabel = state.billingView === 'bimonthly' ? t.viewBiMonthlyBtn : t.viewMonthlyBtn;
       return [
         [{ kind: 'text', value: t.csvColItem }, { kind: 'text', value: t.csvColValue }, { kind: 'text', value: t.csvColUnit }],
-        [{ kind: 'text', value: t.csvBillingView }, { kind: 'text', value: viewLabel }, { kind: 'text', value: 'HK 2026' }],
+        [{ kind: 'text', value: t.csvBillingView }, { kind: 'text', value: viewLabel }, { kind: 'text', value: res.snapshot?.ruleSetId === 'hk-elec-2026-01-01' ? 'HK 2026' : 'HK 2027' }],
         [{ kind: 'text', value: t.csvMonthlyKwh }, { kind: 'validated-number', minor: BigInt(state.monthlyKwh), digits: 0 }, { kind: 'text', value: t.csvUnitKwhMo }],
         [{ kind: 'text', value: t.csvBiMonthlyKwh }, { kind: 'validated-number', minor: BigInt(res.biMonthlyKwh), digits: 0 }, { kind: 'text', value: t.csvUnitKwhBiMo }],
         [{ kind: 'text', value: t.csvClpFuelRate }, { kind: 'validated-number', minor: BigInt(state.clpFuelTenths), digits: 1 }, { kind: 'text', value: t.csvUnitCentsKwh }],

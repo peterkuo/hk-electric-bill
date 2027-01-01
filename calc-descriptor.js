@@ -14,22 +14,22 @@
   "LAW_META": {
     "region": "HK",
     "jurisdiction": "HK",
-    "taxYear": 2026,
-    "effectiveFrom": "2026-01-01",
-    "effectiveTo": "2026-12-31",
-    "reviewDue": "2027-01-01",
+    "taxYear": 2027,
+    "effectiveFrom": "2027-01-01",
+    "effectiveTo": "2027-12-31",
+    "reviewDue": "2028-01-01",
     "authority": "CLP Power Hong Kong (中華電力) & HK Electric (香港電燈)",
     "officialUrl": "https://www.clp.com.hk/en/customer-service/tariff/residential-customers",
-    "checkedAt": "2026-12-30",
+    "checkedAt": "2027-01-01",
     "timeZone": "Asia/Hong_Kong",
     "sources": [
-      "CLP Power Hong Kong — 2026 Residential Tariff (effective 2026-01-01, https://www.clp.com.hk/en/customer-service/tariff/residential-customers): Bi-monthly (standard 60-day) 7-block progressive Basic Tariff: 0–400 kWh 94.5¢, 401–1,000 kWh 107.9¢, 1,001–1,800 kWh 123.7¢, 1,801–2,600 kWh 154.5¢, 2,601–3,400 kWh 177.4¢, 3,401–4,200 kWh 187.8¢, >4,200 kWh 189.0¢/kWh; Energy Saving Rebate for bi-monthly usage <= 400 kWh (1–200 kWh: 17.2¢, 201–300 kWh: 16.2¢, 301–400 kWh: 15.2¢/kWh on total usage); Minimum Charge HK$40.00 per bi-monthly bill.",
-      "CLP Power Hong Kong — 2026 Fuel Cost Adjustment (https://www.clp.com.hk/en/customer-service/tariff/fuel-cost-adjustment): Adjusted monthly; Jan–Feb 2026 baseline 39.4¢/kWh, Dec 2026 verified rate 48.5¢/kWh (user-editable 0.0–200.0¢/kWh).",
-      "HK Electric — 2026 Residential Tariff (effective 2026-01-01, https://www.hkelectric.com/en/customer-services/billing-payment-electricity-tariffs/residential-tariff): Monthly (1-month) 7-block progressive Basic Tariff: 0–150 kWh 86.3¢, 151–300 kWh 100.2¢, 301–500 kWh 114.1¢, 501–700 kWh 137.7¢, 701–1,000 kWh 151.6¢, 1,001–1,500 kWh 165.5¢, >1,500 kWh 179.4¢/kWh; Super Saver Discount (最惜節能優惠) 5% off (Basic + Fuel) when monthly usage <= 100 kWh; Minimum Charge HK$21.30 per monthly bill.",
-      "HK Electric — 2026 Fuel Clause Charge (https://www.hkelectric.com/en/customer-services/billing-payment-electricity-tariffs/fuel-clause-charge): Adjusted monthly; Jan–Feb 2026 baseline 35.4¢/kWh, Dec 2026 verified rate 52.3¢/kWh (user-editable 0.0–200.0¢/kWh)."
+      "CLP Power Hong Kong — 2027 Residential Tariff (effective 2027-01-01, https://www.clp.com.hk/en/customer-service/tariff/residential-customers): Average Basic Tariff frozen at 101.2¢/kWh; bi-monthly (standard 60-day) 7-block progressive Basic Tariff unchanged from 2026: 0–400 kWh 94.5¢, 401–1,000 kWh 107.9¢, 1,001–1,800 kWh 123.7¢, 1,801–2,600 kWh 154.5¢, 2,601–3,400 kWh 177.4¢, 3,401–4,200 kWh 187.8¢, >4,200 kWh 189.0¢/kWh; Energy Saving Rebate for bi-monthly usage <= 400 kWh (1–200 kWh: 17.2¢, 201–300 kWh: 16.2¢, 301–400 kWh: 15.2¢/kWh on total usage); Minimum Charge HK$40.00 per bi-monthly bill.",
+      "CLP Power Hong Kong — 2027 Fuel Cost Adjustment (https://www.clp.com.hk/en/customer-service/tariff/fuel-cost-adjustment): Adjusted monthly; Jan 2027 official rate 42.0¢/kWh (Average Net Tariff 143.2¢/kWh; Jan 2026 baseline 39.4¢/kWh; user-editable 0.0–200.0¢/kWh).",
+      "HK Electric — 2027 Residential Tariff (effective 2027-01-01, https://www.hkelectric.com/en/customer-services/billing-payment-electricity-tariffs/residential-tariff): Monthly (1-month) 7-block progressive Basic Tariff (+1.0¢/kWh across all 7 blocks vs 2026): 0–150 kWh 87.3¢, 151–300 kWh 101.2¢, 301–500 kWh 115.1¢, 501–700 kWh 138.7¢, 701–1,000 kWh 152.6¢, 1,001–1,500 kWh 166.5¢, >1,500 kWh 180.4¢/kWh; Super Saver Discount (最惜節能優惠) 5% off (Basic + Fuel) when monthly usage <= 100 kWh; Minimum Charge HK$21.50 per monthly bill (2026 historical: 86.3–179.4¢/kWh, HK$21.30 min).",
+      "HK Electric — 2027 Fuel Clause Charge (https://www.hkelectric.com/en/customer-services/billing-payment-electricity-tariffs/fuel-clause-charge): Adjusted monthly; Jan 2027 official rate 47.3¢/kWh (Average Net Tariff 176.2¢/kWh; Jan 2026 baseline 35.4¢/kWh; user-editable 0.0–200.0¢/kWh)."
     ],
     "exclusions": [
-      "Models standard 2026 Hong Kong residential progressive tariffs for CLP Power (standard 60-day bi-monthly cycle + Energy Saving Rebate) and HK Electric (monthly cycle + 5% Super Saver Discount for <= 100 kWh) plus statutory minimum charges. Excludes non-standard CLP billing periods outside 55–65 days (where blocks/rebates pro-rate), time-limited Special Fuel Rebates / Electricity Subsidies (e.g., Aug–Oct 2026 8.0¢/kWh relief), Concessionary Tariffs for the Elderly/Disabled/Single-Parent/Unemployed, HKSAR Government Electricity Charges Subsidy Scheme, EV charging tariffs, and commercial tariffs."
+      "Models standard 2027 (and historical 2026) Hong Kong residential progressive tariffs for CLP Power (standard 60-day bi-monthly cycle + Energy Saving Rebate) and HK Electric (monthly cycle + 5% Super Saver Discount for <= 100 kWh) plus statutory minimum charges. Excludes non-standard CLP billing periods outside 55–65 days (where blocks/rebates pro-rate), time-limited Special Fuel Rebates, Concessionary Tariffs for the Elderly/Disabled/Single-Parent/Unemployed, HKSAR Government Electricity Charges Subsidy balances (monthly HK$50 relief ended Dec 2025), EV charging tariffs, and commercial tariffs."
     ],
     "assumptions": [
       "All tariff rates and intermediate energy/fuel/rebate/discount amounts are computed in exact BigInt tenth-cents (1 HKD = 100 cents = 1,000 tenth-cents) and rounded HALF_UP to exact Hong Kong cents (HK$0.01) at bill total. Assumes a standard 60-day CLP bi-monthly billing cycle and a uniform monthly fuel rate across the period. Winner/tie determination and annual savings are always derived from exact bi-monthly totals (clpBiMonthlyCents vs hkeMonthlyCents × 2) to eliminate false monthly rounding ties."
@@ -41,6 +41,12 @@
       "from": "2026-01-01",
       "toExclusive": "2027-01-01",
       "paramsRef": "hk2026"
+    },
+    {
+      "id": "hk-elec-2027-01-01",
+      "from": "2027-01-01",
+      "toExclusive": "2028-01-01",
+      "paramsRef": "hk2027"
     }
   ],
   "format": {
@@ -79,7 +85,7 @@
       "scale": 1,
       "min": "0",
       "max": "2000",
-      "default": "48.5",
+      "default": "42.0",
       "allowGrouping": false,
       "privacy": "public",
       "required": true
@@ -90,7 +96,7 @@
       "scale": 1,
       "min": "0",
       "max": "2000",
-      "default": "52.3",
+      "default": "47.3",
       "allowGrouping": false,
       "privacy": "public",
       "required": true
@@ -103,8 +109,8 @@
       "values": {
         "billingView": "monthly",
         "monthlyKwh": "150",
-        "clpFuelTenths": "48.5",
-        "hkeFuelTenths": "52.3"
+        "clpFuelTenths": "42.0",
+        "hkeFuelTenths": "47.3"
       }
     },
     {
@@ -113,8 +119,8 @@
       "values": {
         "billingView": "monthly",
         "monthlyKwh": "350",
-        "clpFuelTenths": "48.5",
-        "hkeFuelTenths": "52.3"
+        "clpFuelTenths": "42.0",
+        "hkeFuelTenths": "47.3"
       }
     },
     {
@@ -123,8 +129,8 @@
       "values": {
         "billingView": "monthly",
         "monthlyKwh": "700",
-        "clpFuelTenths": "48.5",
-        "hkeFuelTenths": "52.3"
+        "clpFuelTenths": "42.0",
+        "hkeFuelTenths": "47.3"
       }
     },
     {
@@ -133,8 +139,8 @@
       "values": {
         "billingView": "monthly",
         "monthlyKwh": "1200",
-        "clpFuelTenths": "48.5",
-        "hkeFuelTenths": "52.3"
+        "clpFuelTenths": "42.0",
+        "hkeFuelTenths": "47.3"
       }
     }
   ],
@@ -314,6 +320,184 @@
           "min": "1501",
           "max": null,
           "rateTenths": "1794"
+        }
+      ]
+    },
+    "hk2027": {
+      "maxMonthlyKwh": "10000",
+      "maxFuelTenths": "2000",
+      "clpMinChargeTenths": "40000",
+      "hkeMinChargeMilliCents": "2150000",
+      "hkeSuperSaverMaxKwh": "100",
+      "hkeSuperSaverPayPct": "95",
+      "hkeSuperSaverDiscountPct": "5",
+      "billingViews": {
+        "monthly": {
+          "months": "1"
+        },
+        "bimonthly": {
+          "months": "2"
+        }
+      },
+      "clpBlocks": [
+        {
+          "upTo": "400",
+          "rateNum": "945"
+        },
+        {
+          "upTo": "1000",
+          "rateNum": "1079"
+        },
+        {
+          "upTo": "1800",
+          "rateNum": "1237"
+        },
+        {
+          "upTo": "2600",
+          "rateNum": "1545"
+        },
+        {
+          "upTo": "3400",
+          "rateNum": "1774"
+        },
+        {
+          "upTo": "4200",
+          "rateNum": "1878"
+        },
+        {
+          "upTo": null,
+          "rateNum": "1890"
+        }
+      ],
+      "clpRebateRanges": [
+        {
+          "min": "0",
+          "max": "0",
+          "rebateTenths": "0"
+        },
+        {
+          "min": "1",
+          "max": "200",
+          "rebateTenths": "172"
+        },
+        {
+          "min": "201",
+          "max": "300",
+          "rebateTenths": "162"
+        },
+        {
+          "min": "301",
+          "max": "400",
+          "rebateTenths": "152"
+        },
+        {
+          "min": "401",
+          "max": null,
+          "rebateTenths": "0"
+        }
+      ],
+      "clpMarginalRanges": [
+        {
+          "min": "0",
+          "max": "400",
+          "rateTenths": "945"
+        },
+        {
+          "min": "401",
+          "max": "1000",
+          "rateTenths": "1079"
+        },
+        {
+          "min": "1001",
+          "max": "1800",
+          "rateTenths": "1237"
+        },
+        {
+          "min": "1801",
+          "max": "2600",
+          "rateTenths": "1545"
+        },
+        {
+          "min": "2601",
+          "max": "3400",
+          "rateTenths": "1774"
+        },
+        {
+          "min": "3401",
+          "max": "4200",
+          "rateTenths": "1878"
+        },
+        {
+          "min": "4201",
+          "max": null,
+          "rateTenths": "1890"
+        }
+      ],
+      "hkeBlocks": [
+        {
+          "upTo": "150",
+          "rateNum": "873"
+        },
+        {
+          "upTo": "300",
+          "rateNum": "1012"
+        },
+        {
+          "upTo": "500",
+          "rateNum": "1151"
+        },
+        {
+          "upTo": "700",
+          "rateNum": "1387"
+        },
+        {
+          "upTo": "1000",
+          "rateNum": "1526"
+        },
+        {
+          "upTo": "1500",
+          "rateNum": "1665"
+        },
+        {
+          "upTo": null,
+          "rateNum": "1804"
+        }
+      ],
+      "hkeMarginalRanges": [
+        {
+          "min": "0",
+          "max": "150",
+          "rateTenths": "873"
+        },
+        {
+          "min": "151",
+          "max": "300",
+          "rateTenths": "1012"
+        },
+        {
+          "min": "301",
+          "max": "500",
+          "rateTenths": "1151"
+        },
+        {
+          "min": "501",
+          "max": "700",
+          "rateTenths": "1387"
+        },
+        {
+          "min": "701",
+          "max": "1000",
+          "rateTenths": "1526"
+        },
+        {
+          "min": "1001",
+          "max": "1500",
+          "rateTenths": "1665"
+        },
+        {
+          "min": "1501",
+          "max": null,
+          "rateTenths": "1804"
         }
       ]
     }
@@ -1122,7 +1306,9 @@
       "HK-ELEC-16-MAX-BOUNDARY-10000KWH",
       "HK-ELEC-17-NO-FALSE-TIE-101KWH",
       "HK-ELEC-18-SUPERSAVER-SINGLE-ROUND-38KWH",
-      "HK-ELEC-19-SUPERSAVER-SINGLE-ROUND-17KWH"
+      "HK-ELEC-19-SUPERSAVER-SINGLE-ROUND-17KWH",
+      "HK-ELEC-20-HIST-2026-FAMILY-350",
+      "HK-ELEC-21-HIST-2026-ZERO-MIN-2130"
     ]
   },
   "acceptance": {

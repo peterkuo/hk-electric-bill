@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "status": "confirmed",
   "device": "general",
-  "checkedVersion": "v001",
+  "checkedVersion": "v003",
   "sources": [
     {
       "id": "devices",
       "kind": "approved",
       "source": "webapp-kit/design.md",
       "section": "適用範圍與裝置優先順序",
-      "scope": "香港 2026 中華電力（CLP 雙月 7 段累進＋節能回扣＋最低收費 HK$40）與香港電燈（HKE 單月 7 段累進＋最低收費 HK$21.30）住宅電費與燃料調整費試算之桌機雙欄一屏、手機觸控與 A4 列印",
+      "scope": "香港 2027（含 2026 歷史規則集）中華電力（CLP 雙月 7 段累進＋節能回扣＋最低收費 HK$40）與香港電燈（HKE 單月 7 段累進＋最惜節能 95 折＋最低收費 HK$21.50）住宅電費與燃料調整費試算之桌機雙欄一屏、手機觸控與 A4 列印",
       "reason": "一般全裝置試算工具，支援桌機鍵鼠、手機直橫向觸控、繁中／英文雙語切換與離線單檔",
       "version": "R219 r3"
     }

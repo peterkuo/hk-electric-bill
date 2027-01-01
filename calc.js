@@ -1,6 +1,6 @@
 'use strict';
 
-// Single-source-of-truth adapter delegating all Hong Kong 2026 CLP Power (bi-monthly 7-block + Energy Saving Rebate)
+// Single-source-of-truth adapter delegating all Hong Kong 2027 (and historical 2026) CLP Power (bi-monthly 7-block + Energy Saving Rebate)
 // and HK Electric (monthly 7-block) residential electricity bill calculations to calculator-kit + descriptor.
 const HkElectricCalc = (() => {
 const isNodeCjs = typeof module !== 'undefined' && typeof require === 'function';
@@ -16,8 +16,8 @@ if (!CK || !DESCRIPTOR) {
 }
 
 const kitEngine = CK.createCalculatorEngine(DESCRIPTOR);
-const HK_PARAMS = DESCRIPTOR.params.hk2026;
-const ACTIVE_RULESET = DESCRIPTOR.ruleSets[0];
+const HK_PARAMS = DESCRIPTOR.params.hk2027;
+const ACTIVE_RULESET = DESCRIPTOR.ruleSets.find(rs => rs.id === 'hk-elec-2027-01-01') || DESCRIPTOR.ruleSets[DESCRIPTOR.ruleSets.length - 1];
 
 // Annual statutory checkpoint, not a hard lockout (R130/R196).
 const LAW_META = Object.freeze({
@@ -54,9 +54,9 @@ const QUICK_KWH = Object.freeze([150, 275, 350, 700, 1200]);
 const MAX_MONTHLY_KWH = Number(HK_PARAMS.maxMonthlyKwh);
 const MAX_FUEL_TENTHS = Number(HK_PARAMS.maxFuelTenths);
 
-// Latest verified Dec 2026 official monthly Fuel Cost Adjustment / Fuel Clause Charge (in tenth-cents/kWh).
-const DEFAULT_CLP_FUEL_TENTHS = 485; // 48.5 ¢/kWh (Jan 2026 baseline: 39.4 ¢/kWh)
-const DEFAULT_HKE_FUEL_TENTHS = 523; // 52.3 ¢/kWh (Jan 2026 baseline: 35.4 ¢/kWh)
+// Latest verified Jan 2027 official monthly Fuel Cost Adjustment / Fuel Clause Charge (in tenth-cents/kWh).
+const DEFAULT_CLP_FUEL_TENTHS = 420; // 42.0 ¢/kWh (Jan 2027 official; Jan 2026 baseline: 39.4 ¢/kWh)
+const DEFAULT_HKE_FUEL_TENTHS = 473; // 47.3 ¢/kWh (Jan 2027 official; Jan 2026 baseline: 35.4 ¢/kWh)
 
 const DEFAULT_STATE = Object.freeze({
   billingView: 'monthly',

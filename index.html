@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="香港 2026 中華電力（CLP 雙月 7 段累進＋節能回扣）與香港電燈（HKE 單月 7 段累進）住宅電費及每月燃料調整費離線精算比較器。">
+  <meta name="description" content="香港 2027 中華電力（CLP 雙月 7 段累進＋節能回扣）與香港電燈（HKE 單月 7 段累進）住宅電費及每月燃料調整費離線精算比較器。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="香港電費計算機（中電 CLP／港燈 HKE）— 2026 住宅累進電價">
-  <meta property="og:description" content="100% 離線精算香港 2026 中電 CLP（雙月 7 段＋節能回扣）與港燈 HKE（單月 7 段）住宅基本電價、燃料調整費、最低收費與每度均價比較。">
-  <title>香港電費計算機（中電 CLP／港燈 HKE）— 2026 住宅累進電價</title>
+  <meta property="og:title" content="香港電費計算機（中電 CLP／港燈 HKE）— 2027 住宅累進電價">
+  <meta property="og:description" content="100% 離線精算香港 2027 中電 CLP（雙月 7 段＋節能回扣）與港燈 HKE（單月 7 段）住宅基本電價、燃料調整費、最低收費與每度均價比較。">
+  <title>香港電費計算機（中電 CLP／港燈 HKE）— 2027 住宅累進電價</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -33,7 +33,7 @@
         <div class="title-row">
           <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
           <strong id="appTitle" data-text="appTitle">香港電費計算機（中電 CLP／港燈 HKE）</strong>
-          <span class="region-pill" data-text="regionBadge">HK · 2026 電價</span>
+          <span class="region-pill" data-text="regionBadge">HK · 2027 電價</span>
         </div>
         <span class="ver-wrap" dir="ltr">
           <small id="version"></small>
@@ -50,7 +50,7 @@
     </header>
 
     <div id="lawReview" class="law-banner" role="status" hidden>
-      <span data-text="lawReviewText">香港兩電 2026 年度電價檢視期已屆，請於 clp.com.hk 及 hkelectric.com 核對最新基本電價與每月燃料調整費。</span>
+      <span data-text="lawReviewText">香港兩電 2027 年度電價檢視期已屆，請於 clp.com.hk 及 hkelectric.com 核對最新基本電價與每月燃料調整費。</span>
     </div>
 
     <div id="storageBanner" class="storage-banner" role="status" hidden>
@@ -68,47 +68,47 @@
         <section class="card hero-card" aria-live="polite">
           <div class="hero-head">
             <span class="label" data-text="heroLabel">同等用電量：中電 CLP vs 港燈 HKE 住宅電費比較</span>
-            <span id="statusPill" class="status-pill" data-status="hke">港燈較平</span>
+            <span id="statusPill" class="status-pill" data-status="clp">中電較平</span>
           </div>
 
           <div class="hero-metric">
-            <output id="heroVerdictOut" class="num">港燈 HKE 較平 HK$0.75／月</output>
-            <span id="heroSubCompareOut" class="sub-metric num">中電 HK$520.60（均價 148.7 仙／度）vs 港燈 HK$519.85（均價 148.5 仙／度）</span>
+            <output id="heroVerdictOut" class="num">中電 CLP 較平 HK$8.00／月</output>
+            <span id="heroSubCompareOut" class="sub-metric num">中電 HK$497.85（均價 142.2 仙／度）vs 港燈 HK$505.85（均價 144.5 仙／度）</span>
           </div>
 
           <div class="compare-bars" aria-hidden="true">
             <div id="barsHeadingOut" class="bars-title">每月等值電費比較（港元，含基本電價、回扣及燃料費）</div>
-            <div id="barRowClp" class="bar-row">
+            <div id="barRowClp" class="bar-row is-winner-clp">
               <span class="bar-label" data-text="barClpLabel">中電 CLP（九龍/新界）</span>
-              <div class="bar-track"><span id="barClpFill" class="bar-fill bar-clp" style="width:100%"></span></div>
-              <strong id="barClpVal" class="bar-val num" dir="ltr">HK$520.60</strong>
+              <div class="bar-track"><span id="barClpFill" class="bar-fill bar-clp" style="width:98.4%"></span></div>
+              <strong id="barClpVal" class="bar-val num" dir="ltr">HK$497.85</strong>
             </div>
-            <div id="barRowHke" class="bar-row is-winner-hke">
+            <div id="barRowHke" class="bar-row">
               <span class="bar-label" data-text="barHkeLabel">港燈 HKE（港島/南丫）</span>
-              <div class="bar-track"><span id="barHkeFill" class="bar-fill bar-hke" style="width:99.9%"></span></div>
-              <strong id="barHkeVal" class="bar-val num" dir="ltr">HK$519.85</strong>
+              <div class="bar-track"><span id="barHkeFill" class="bar-fill bar-hke" style="width:100%"></span></div>
+              <strong id="barHkeVal" class="bar-val num" dir="ltr">HK$505.85</strong>
             </div>
           </div>
 
           <div class="hero-foot-grid">
             <div class="foot-cell">
               <span class="muted" data-text="kpiClpBreakLabel">中電 CLP 雙月帳單拆解</span>
-              <strong id="clpBreakOut" class="num" dir="ltr">HK$1,041.20</strong>
-              <small id="clpBreakSub" class="cell-sub num">基本 HK$701.70 · 燃料 HK$339.50</small>
+              <strong id="clpBreakOut" class="num" dir="ltr">HK$995.70</strong>
+              <small id="clpBreakSub" class="cell-sub num">基本 HK$701.70 · 燃料 HK$294.00</small>
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiHkeBreakLabel">港燈 HKE 單月帳單拆解</span>
-              <strong id="hkeBreakOut" class="num" dir="ltr">HK$519.85</strong>
-              <small id="hkeBreakSub" class="cell-sub num">基本 HK$336.80 · 燃料 HK$183.05</small>
+              <strong id="hkeBreakOut" class="num" dir="ltr">HK$505.85</strong>
+              <small id="hkeBreakSub" class="cell-sub num">基本 HK$340.30 · 燃料 HK$165.55</small>
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiAvgRateLabel">實付每度平均電價</span>
-              <strong id="avgRateOut" class="num">中電 148.7 仙 · 港燈 148.5 仙</strong>
-              <small id="avgRateSub" class="cell-sub num">邊際基本電價：中電 107.9 仙 · 港燈 114.1 仙</small>
+              <strong id="avgRateOut" class="num">中電 142.2 仙 · 港燈 144.5 仙</strong>
+              <small id="avgRateSub" class="cell-sub num">邊際基本電價：中電 107.9 仙 · 港燈 115.1 仙</small>
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiCycleLabel">帳單口徑與年度差額</span>
-              <strong id="annualGapOut" class="num">港燈年省 HK$9.00</strong>
+              <strong id="annualGapOut" class="num">中電年省 HK$96.00</strong>
               <small id="annualGapSub" class="cell-sub num">中電按 700 度／雙月累進 · 港燈按 350 度／月累進</small>
             </div>
           </div>
@@ -117,10 +117,10 @@
         </section>
 
         <section class="card actions-card">
-          <p class="statutory-bar" data-text="formulaRuleBar">BigInt 精確十分之一港仙 · 2026-01-01 兩電 7 段累進基本電價＋自訂每月燃料調整費</p>
+          <p class="statutory-bar" data-text="formulaRuleBar">BigInt 精確十分之一港仙 · 2027-01-01 兩電 7 段累進基本電價＋自訂每月燃料調整費</p>
           <div class="trace-meta">
             <span data-text="traceLabel">適用電價表：</span>
-            <code id="traceRuleVal" dir="ltr">hk-elec-2026-01-01 · 2026-12-30</code>
+            <code id="traceRuleVal" dir="ltr">hk-elec-2027-01-01 · 2027-01-01</code>
           </div>
 
           <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
@@ -197,7 +197,7 @@
                 <label for="clpFuelInput" class="label" data-text="clpFuelLabel">中電燃料調整費（仙／度）</label>
                 <div class="stepper ck-ltr-field" dir="ltr">
                   <button id="clpFuelDown" type="button" aria-label="-1.0 cents/kWh">−1.0</button>
-                  <input size="1" id="clpFuelInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.0" data-max="200.0" value="48.5" dir="ltr">
+                  <input size="1" id="clpFuelInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.0" data-max="200.0" value="42.0" dir="ltr">
                   <button id="clpFuelUp" type="button" aria-label="+1.0 cents/kWh">+1.0</button>
                 </div>
               </div>
@@ -206,12 +206,12 @@
                 <label for="hkeFuelInput" class="label" data-text="hkeFuelLabel">港燈燃料調整費（仙／度）</label>
                 <div class="stepper ck-ltr-field" dir="ltr">
                   <button id="hkeFuelDown" type="button" aria-label="-1.0 cents/kWh">−1.0</button>
-                  <input size="1" id="hkeFuelInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.0" data-max="200.0" value="52.3" dir="ltr">
+                  <input size="1" id="hkeFuelInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.0" data-max="200.0" value="47.3" dir="ltr">
                   <button id="hkeFuelUp" type="button" aria-label="+1.0 cents/kWh">+1.0</button>
                 </div>
               </div>
             </div>
-            <small class="field-hint" data-text="fuelHint">預設為 2026 年 12 月最新官方燃料費（中電 48.5 仙、港燈 52.3 仙；2026 年 1 月基準為 39.4／35.4 仙），可隨時自訂 0.0–200.0 仙／度。</small>
+            <small class="field-hint" data-text="fuelHint">預設為 2027 年 1 月官方燃料費（中電 42.0 仙、港燈 47.3 仙；2026 年 1 月基準為 39.4／35.4 仙），可隨時自訂 0.0–200.0 仙／度。</small>
           </div>
         </section>
       </div>
@@ -235,7 +235,7 @@
     </button>
 
     <section class="help-section">
-      <h3 data-text="rulesHeading">2026 香港中電（CLP）與港燈（HKE）住宅電價表（2026-01-01 生效）</h3>
+      <h3 data-text="rulesHeading">2027 香港中電（CLP）與港燈（HKE）住宅電價表（2027-01-01 生效）</h3>
       <p data-text="rulesBody"></p>
     </section>
 
@@ -276,7 +276,7 @@
       <div class="footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">更多 TaiOne 工具 ↗</a>
         <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=hk-electric-bill&amp;lang=zh-Hant" target="_blank" rel="noopener noreferrer" data-text="feedback">回報問題／建議／許願</a>
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+        <a href="./LICENSE" dir="ltr">© 2026–2027 TaiOne · MIT License</a>
       </div>
     </footer>
   </dialog>

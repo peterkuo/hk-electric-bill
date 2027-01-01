@@ -62,80 +62,81 @@ test('(A) class HK region UI: zh-Hant + en locales, complete labels, safe fallba
   assert.equal(detectLanguage([], 'ja-JP'), 'zh-Hant');
 });
 
-test('HK 2026 CLP Power & HK Electric residential tariff exact matrix accuracy', () => {
-  // 1. Default Typical Family (350 kWh/mo, Dec 2026 FCA CLP 48.5¢, HKE 52.3¢)
+test('HK 2027 (and historical 2026) CLP Power & HK Electric residential tariff exact matrix accuracy', () => {
+  // 1. Default Typical Family (350 kWh/mo, Jan 2027 FCA CLP 42.0¢, HKE 47.3¢)
   const def = computeHkElectric({});
   assert.equal(def.ok, true);
+  assert.equal(def.snapshot.ruleSetId, 'hk-elec-2027-01-01');
   assert.equal(def.biMonthlyKwh, 700);
   assert.equal(def.clpBiMonthlyBasicCents, 70170);
   assert.equal(def.clpBiMonthlyRebateCents, 0);
-  assert.equal(def.clpBiMonthlyFuelCents, 33950);
-  assert.equal(def.clpBiMonthlyCents, 104120);
-  assert.equal(def.clpMonthlyEqCents, 52060);
-  assert.equal(def.hkeMonthlyBasicCents, 33680);
-  assert.equal(def.hkeMonthlyFuelCents, 18305);
-  assert.equal(def.hkeMonthlyCents, 51985);
-  assert.equal(def.diffHkeMinusClpCents, -75);
-  assert.equal(def.cheaperUtility, 'hke');
+  assert.equal(def.clpBiMonthlyFuelCents, 29400);
+  assert.equal(def.clpBiMonthlyCents, 99570);
+  assert.equal(def.clpMonthlyEqCents, 49785);
+  assert.equal(def.hkeMonthlyBasicCents, 34030);
+  assert.equal(def.hkeMonthlyFuelCents, 16555);
+  assert.equal(def.hkeMonthlyCents, 50585);
+  assert.equal(def.diffHkeMinusClpCents, 800);
+  assert.equal(def.cheaperUtility, 'clp');
 
   // 2. Small Studio (150 kWh/mo -> CLP 300 kWh/2mo with 16.2¢ Energy Saving Rebate)
   const studio = computeHkElectric(PRESET_SCENARIOS['small-studio']);
   assert.equal(studio.clpRebateRateTenths, 162);
   assert.equal(studio.clpBiMonthlyRebateCents, 4860);
-  assert.equal(studio.clpBiMonthlyCents, 38040);
-  assert.equal(studio.clpMonthlyEqCents, 19020);
-  assert.equal(studio.hkeMonthlyCents, 20790);
+  assert.equal(studio.clpBiMonthlyCents, 36090);
+  assert.equal(studio.clpMonthlyEqCents, 18045);
+  assert.equal(studio.hkeMonthlyCents, 20190);
   assert.equal(studio.cheaperUtility, 'clp');
 
   // 3. Summer AC (700 kWh/mo)
   const summer = computeHkElectric(PRESET_SCENARIOS['summer-ac']);
-  assert.equal(summer.clpBiMonthlyCents, 219920);
-  assert.equal(summer.clpMonthlyEqCents, 109960);
-  assert.equal(summer.hkeMonthlyCents, 114945);
+  assert.equal(summer.clpBiMonthlyCents, 210820);
+  assert.equal(summer.clpMonthlyEqCents, 105410);
+  assert.equal(summer.hkeMonthlyCents, 112145);
   assert.equal(summer.cheaperUtility, 'clp');
 
   // 4. High-Usage Flat (1,200 kWh/mo)
   const high = computeHkElectric(PRESET_SCENARIOS['high-usage-flat']);
-  assert.equal(high.clpBiMonthlyCents, 410600);
-  assert.equal(high.clpMonthlyEqCents, 205300);
-  assert.equal(high.hkeMonthlyCents, 219675);
+  assert.equal(high.clpBiMonthlyCents, 395000);
+  assert.equal(high.clpMonthlyEqCents, 197500);
+  assert.equal(high.hkeMonthlyCents, 214875);
   assert.equal(high.cheaperUtility, 'clp');
 
   // 5. CLP Rebate cliff at 400 vs 402 kWh bi-monthly (200 vs 201 kWh/mo)
   const at400 = computeHkElectric({ monthlyKwh: 200 });
   assert.equal(at400.clpRebateRateTenths, 152);
-  assert.equal(at400.clpBiMonthlyCents, 51120);
+  assert.equal(at400.clpBiMonthlyCents, 48520);
   const at402 = computeHkElectric({ monthlyKwh: 201 });
   assert.equal(at402.clpRebateRateTenths, 0);
-  assert.equal(at402.clpBiMonthlyCents, 57513);
+  assert.equal(at402.clpBiMonthlyCents, 54900);
 
-  // 6. Zero kWh statutory minimum charges (CLP HK$40.00 / 2 mo, HKE HK$21.30 / mo)
+  // 6. Zero kWh statutory minimum charges (2027: CLP HK$40.00 / 2 mo, HKE HK$21.50 / mo)
   const zero = computeHkElectric({ monthlyKwh: 0 });
   assert.equal(zero.clpMinApplied, true);
   assert.equal(zero.clpBiMonthlyCents, 4000);
   assert.equal(zero.clpMonthlyEqCents, 2000);
   assert.equal(zero.hkeMinApplied, true);
-  assert.equal(zero.hkeMonthlyCents, 2130);
+  assert.equal(zero.hkeMonthlyCents, 2150);
   assert.equal(zero.clpAvgRateTenths, 0);
   assert.equal(zero.hkeAvgRateTenths, 0);
 
-  // 7. HK Electric 5% Super Saver Discount at <= 100 kWh
+  // 7. HK Electric 5% Super Saver Discount at <= 100 kWh (2027: 87.3¢ + 47.3¢ = 134.6¢ * 0.95)
   const saver = computeHkElectric({ monthlyKwh: 100 });
   assert.equal(saver.hkeSuperSaverApplied, true);
-  assert.equal(saver.hkeMonthlyDiscountCents, 693);
-  assert.equal(saver.hkeMonthlyCents, 13167);
-  assert.equal(saver.clpMonthlyEqCents, 12580);
+  assert.equal(saver.hkeMonthlyDiscountCents, 673);
+  assert.equal(saver.hkeMonthlyCents, 12787);
+  assert.equal(saver.clpMonthlyEqCents, 11930);
 
-  // 8. Exact tie case (150 kWh/mo, CLP fuel 48.0¢, HKE fuel 40.0¢)
-  const tie = computeHkElectric({ monthlyKwh: 150, clpFuelTenths: 480, hkeFuelTenths: 400 });
+  // 8. Exact tie case (2027: 150 kWh/mo, CLP fuel 48.0¢, HKE fuel 39.0¢ -> both 126.3¢/kWh)
+  const tie = computeHkElectric({ monthlyKwh: 150, clpFuelTenths: 480, hkeFuelTenths: 390 });
   assert.equal(tie.clpMonthlyEqCents, 18945);
   assert.equal(tie.hkeMonthlyCents, 18945);
   assert.equal(tie.biMonthlyDiffHkeMinusClpCents, 0);
   assert.equal(tie.annualDiffCents, 0);
   assert.equal(tie.cheaperUtility, 'tie');
 
-  // 9. Exact bi-monthly winner eliminates false monthly rounding tie (101 kWh, CLP 30.2¢, HKE 22.2¢)
-  const noFalseTie = computeHkElectric({ monthlyKwh: 101, clpFuelTenths: 302, hkeFuelTenths: 222 });
+  // 9. Exact bi-monthly winner eliminates false monthly rounding tie (2027: 101 kWh, CLP 30.2¢, HKE 21.2¢)
+  const noFalseTie = computeHkElectric({ monthlyKwh: 101, clpFuelTenths: 302, hkeFuelTenths: 212 });
   assert.equal(noFalseTie.clpMonthlyEqCents, 10959);
   assert.equal(noFalseTie.hkeMonthlyCents, 10959);
   assert.equal(noFalseTie.clpBiMonthlyCents, 21917);
@@ -144,16 +145,28 @@ test('HK 2026 CLP Power & HK Electric residential tariff exact matrix accuracy',
   assert.equal(noFalseTie.annualDiffCents, 6);
   assert.equal(noFalseTie.cheaperUtility, 'clp');
 
-  // 10. Single-rounding 5% Super Saver Discount (38 kWh -> HK$50.03; 17 kWh custom fuel -> HK$22.67 HKE wins by HK$0.12/yr)
-  const sr38 = computeHkElectric({ monthlyKwh: 38 });
+  // 10. Single-rounding 5% Super Saver Discount (2027: 38 kWh @ 51.3¢ -> HK$50.03; 17 kWh @ 53.1¢ -> HK$22.67 HKE wins by HK$0.12/yr)
+  const sr38 = computeHkElectric({ monthlyKwh: 38, hkeFuelTenths: 513 });
   assert.equal(sr38.hkeMonthlyCents, 5003);
   assert.equal(sr38.hkeMonthlyDiscountCents, 263);
-  const sr17 = computeHkElectric({ monthlyKwh: 17, clpFuelTenths: 561, hkeFuelTenths: 541 });
+  const sr17 = computeHkElectric({ monthlyKwh: 17, clpFuelTenths: 561, hkeFuelTenths: 531 });
   assert.equal(sr17.hkeMonthlyCents, 2267);
   assert.equal(sr17.clpBiMonthlyCents, 4536);
   assert.equal(sr17.hkeBiMonthlyEqCents, 4534);
   assert.equal(sr17.annualDiffCents, 12);
   assert.equal(sr17.cheaperUtility, 'hke');
+
+  // 11. Historical 2026 ruleSet preserved cleanly (evaluationDate 2026-06-01 & 2026-12-31)
+  const hist2026 = computeHkElectric({ monthlyKwh: 350, clpFuelTenths: 485, hkeFuelTenths: 523, evaluationDate: '2026-06-01' });
+  assert.equal(hist2026.ok, true);
+  assert.equal(hist2026.snapshot.ruleSetId, 'hk-elec-2026-01-01');
+  assert.equal(hist2026.hkeMonthlyBasicCents, 33680);
+  assert.equal(hist2026.hkeMonthlyCents, 51985);
+  assert.equal(hist2026.clpMonthlyEqCents, 52060);
+  assert.equal(hist2026.cheaperUtility, 'hke');
+  const histZero2026 = computeHkElectric({ monthlyKwh: 0, evaluationDate: '2026-12-31' });
+  assert.equal(histZero2026.snapshot.ruleSetId, 'hk-elec-2026-01-01');
+  assert.equal(histZero2026.hkeMonthlyCents, 2130);
 });
 
 test('strict integer & tenth-cent fuel parsing and formatters (no -HK$0.00)', () => {
@@ -203,12 +216,14 @@ test('draft retraction, scenario hash round-trip & default-deny privacy', () => 
 test('LAW_META statutory metadata & Asia/Hong_Kong reviewDue boundary', () => {
   assert.equal(LAW_META.region, 'HK');
   assert.equal(LAW_META.jurisdiction, 'HK');
-  assert.equal(LAW_META.effectiveFrom, '2026-01-01');
-  assert.equal(LAW_META.reviewDue, '2027-01-01');
+  assert.equal(LAW_META.taxYear, 2027);
+  assert.equal(LAW_META.effectiveFrom, '2027-01-01');
+  assert.equal(LAW_META.effectiveTo, '2027-12-31');
+  assert.equal(LAW_META.reviewDue, '2028-01-01');
   assert.equal(LAW_META.timeZone, 'Asia/Hong_Kong');
-  // HKT is UTC+8: 2026-12-31T15:59:59Z is 23:59:59 HKT; 16:00:00Z is 2027-01-01T00:00:00 HKT
-  assert.equal(isLawReviewDue(new Date('2026-12-31T15:59:59Z')), false);
-  assert.equal(isLawReviewDue(new Date('2026-12-31T16:00:00Z')), true);
+  // HKT is UTC+8: 2027-12-31T15:59:59Z is 23:59:59 HKT; 16:00:00Z is 2028-01-01T00:00:00 HKT
+  assert.equal(isLawReviewDue(new Date('2027-12-31T15:59:59Z')), false);
+  assert.equal(isLawReviewDue(new Date('2027-12-31T16:00:00Z')), true);
 });
 
 test('one portable file with same version and full license', () => {

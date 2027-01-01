@@ -437,7 +437,7 @@ if (typeof document !== 'undefined') {
       const viewLabel = state.billingView === 'bimonthly' ? t.viewBiMonthlyBtn : t.viewMonthlyBtn;
       return [
         [{ kind: 'text', value: t.csvColItem }, { kind: 'text', value: t.csvColValue }, { kind: 'text', value: t.csvColUnit }],
-        [{ kind: 'text', value: t.csvBillingView }, { kind: 'text', value: viewLabel }, { kind: 'text', value: 'HK 2026' }],
+        [{ kind: 'text', value: t.csvBillingView }, { kind: 'text', value: viewLabel }, { kind: 'text', value: res.snapshot?.ruleSetId === 'hk-elec-2026-01-01' ? 'HK 2026' : 'HK 2027' }],
         [{ kind: 'text', value: t.csvMonthlyKwh }, { kind: 'validated-number', minor: BigInt(state.monthlyKwh), digits: 0 }, { kind: 'text', value: t.csvUnitKwhMo }],
         [{ kind: 'text', value: t.csvBiMonthlyKwh }, { kind: 'validated-number', minor: BigInt(res.biMonthlyKwh), digits: 0 }, { kind: 'text', value: t.csvUnitKwhBiMo }],
         [{ kind: 'text', value: t.csvClpFuelRate }, { kind: 'validated-number', minor: BigInt(state.clpFuelTenths), digits: 1 }, { kind: 'text', value: t.csvUnitCentsKwh }],
